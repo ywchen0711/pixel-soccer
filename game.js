@@ -153,7 +153,7 @@ function setCamera() {
   CAM.foc = Math.min(152 / -near.x, (bottom - V.top) / (near.y - far.y));
   CAM.cy = bottom - CAM.foc * near.y;
   const mid = rel(F.L / 2 + 1, F.W / 2);
-  PZ = 0.72 * (CAM.foc * mid.x * U) / 2.62;               // players grow with the zoom (2.62 px per unit was the old framing)
+  PZ = 0.36 * (CAM.foc * mid.x * U) / 2.62;                // players grow with the zoom (2.62 px per unit was the old framing), kept small so the runs read
 }
 function P(x, y, z) {                     // pitch meters (x along, y 0 far touchline – W near, z up) → logical px; s = px per meter
   const rF = F.W - y + CAM.back, rZ = (z || 0) - CAM.h, d = rF * CC - rZ * CS, up = rF * CS + rZ * CC;
@@ -435,10 +435,23 @@ function drawPlayer(p, team, at, hasBall) {
   const step = at.moving ? Math.floor(performance.now() / 110) % 2 + 1 : 0;
   const img = sprite(p, team, step), w = img.width * PZ, h = img.height * PZ, k = PZ * 2;
   const f = P(at.x, at.y, 0), fx = Math.round(f.x * S) / S, fy = Math.round(f.y * S) / S;
+  const focus = linesOn && cur && teach, key = focus && keyIds(cur).has(p.id);
   g.fillStyle = p.star ? 'rgba(255,210,60,0.55)' : 'rgba(0,0,0,0.32)';
   g.beginPath(); g.ellipse(fx, fy + 0.3, (p.star ? 5.5 : 4.5) * k, 1.8 * k, 0, 0, Math.PI * 2); g.fill();
+  if (key) {                                   // the players in the move stand in a ring; the rest step back
+    g.strokeStyle = '#000'; g.lineWidth = 1.3; g.beginPath(); g.ellipse(fx, fy + 0.3, 7 * k, 2.8 * k, 0, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#ffd23a'; g.lineWidth = 0.7; g.stroke();
+    if (!hasBall) overlays.push(() => {
+      g.font = `bold ${3.4 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom';
+      const label = '#' + p.num, tw = g.measureText(label).width + 2 * k;
+      g.fillStyle = 'rgba(10,10,20,0.75)'; g.fillRect(fx - tw / 2, fy - h - 3.4 * k, tw, 4 * k);
+      g.fillStyle = '#ffd23a'; g.fillText(label, fx, fy - h + 0.4 * k);
+    });
+  }
+  if (focus && !key) g.globalAlpha = 0.55;
   if (at.dive) { g.save(); g.translate(fx, fy - h * 0.35); g.rotate(at.dive); g.drawImage(img, -w / 2, -h * 0.65, w, h); g.restore(); }
   else g.drawImage(img, fx - w / 2, fy - h + 1, w, h);
+  g.globalAlpha = 1;
   const head = fy - h + 1;
   if (p.star) { g.fillStyle = '#ffd23a'; g.fillRect(fx - 0.5 * k, head - 3 * k, k, k); g.fillRect(fx - 1.5 * k, head - 2 * k, 3 * k, k); g.fillRect(fx - 0.5 * k, head - k, k, k); }
   if (hasBall) overlays.push(() => {
@@ -515,7 +528,7 @@ function draw() {
   const now = performance.now();
   g.drawImage(arenaImgs[now < cheerUntil && Math.floor(now / 170) % 2 ? 1 : 0], 0, 0);
   g.setTransform(S, 0, 0, S, 0, 0);
-  if (cur && linesOn) drawFloorPlan();
+  if (cur && linesOn) { drawFloorPlan(); drawTrails(); }
   overlays.length = 0;
   const list = [];
   [0, 1].forEach(side => list.push({ d: F.W / 2 - F.goalW / 2 - 0.2, f: () => goal(side, false) }, { d: F.W / 2 + F.goalW / 2 + 0.2, f: () => goal(side, true) }));
@@ -523,7 +536,7 @@ function draw() {
   if (game) {
     drawBenches();
     [0, 1].forEach(sd => game.ts[sd].on.forEach(p => { const at = pos[p.id]; if (at && !p.sentOff) list.push({ d: at.y, f: () => drawPlayer(p, teams[sd], at, ball.holder === p.id) }); }));
-    list.push({ d: ball.y + 0.05, f: drawBall });
+    list.push({ d: ball.y + 0.05, f: () => { drawComet(); drawBall(); } });
   }
   list.sort((a, b) => a.d - b.d).forEach(o => o.f());
   const fx = fxOn && canFilter;
@@ -620,6 +633,62 @@ function computePositions(dtGame) {
     const shot = cur.tl.find(e => e.k === 'shot' && e.gk === p.id && pt >= e.t && pt <= e.t + e.dur + 0.8 && (e.res === 'save' || e.res === 'goal'));
     pos[p.id] = { x: cur2.x + dx * k, y: cur2.y + dy * k, moving: dist > 0.15, dive: shot ? (shot.at1[1] > cur2.y ? 1.2 : -1.2) * clamp((pt - shot.t) / 0.4, 0, 1) : 0 };
   }));
+  recordTrails();
+}
+// ---------------- the trails: where the ball and the players in the move actually went ----------------
+let trail = { of: null, t: 0, pts: {} };
+function keyIds(c) {                           // everyone who passes, receives, dribbles, runs or shoots in this attack
+  if (c.keys) return c.keys;
+  const s = new Set();
+  c.tl.forEach(e => {
+    if (e.k === 'pass') { s.add(e.from); s.add(e.to); }
+    else if (e.k === 'dribble' || e.k === 'run' || e.k === 'shot') s.add(e.p);
+  });
+  s.delete(undefined); s.delete(null);
+  return (c.keys = s);
+}
+function recordTrails() {
+  if (!cur) return;
+  if (trail.of !== cur || pt < trail.t - 1e-6) trail = { of: cur, t: pt, pts: {} };
+  trail.t = pt;
+  const add = (id, x, y, z, gap) => {
+    const L = trail.pts[id] || (trail.pts[id] = []), q = L[L.length - 1];
+    if (!q || Math.hypot(q.x - x, q.y - y) + Math.abs(q.z - z) > gap) L.push({ x, y, z, t: pt });
+  };
+  add('ball', ball.x, ball.y, ball.z || 0, 0.15 * U);
+  keyIds(cur).forEach(id => { const a = pos[id]; if (a) add(id, a.x, a.y, 0, 0.9 * U); });   // a coarse sample: the run, not the jiggle
+}
+function teamOfId(id) { for (let s = 0; s < 2; s++) if (game.ts[s].on.some(p => p.id === id)) return teams[s]; return null; }
+function drawTrails() {
+  if (!cur || trail.of !== cur) return;
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  const smooth = (L, last) => {                // a curve through the midpoints, ending where the player stands now
+    const Q = L.map(q => P(q.x, q.y, 0)); if (last) Q.push(P(last.x, last.y, 0));
+    g.beginPath(); g.moveTo(Q[0].x, Q[0].y);
+    for (let i = 1; i < Q.length - 1; i++) g.quadraticCurveTo(Q[i].x, Q[i].y, (Q[i].x + Q[i + 1].x) / 2, (Q[i].y + Q[i + 1].y) / 2);
+    g.lineTo(Q[Q.length - 1].x, Q[Q.length - 1].y);
+  };
+  keyIds(cur).forEach(id => {                  // the players' runs: a ribbon in their kit colour
+    const L = trail.pts[id], t = teamOfId(id); if (!L || !L.length || !t) return;
+    const now = pos[id]; if (L.length < 2 && !(now && Math.hypot(now.x - L[0].x, now.y - L[0].y) > 0.5 * U)) return;
+    g.globalAlpha = 0.85;
+    smooth(L, now); g.strokeStyle = 'rgba(0,0,0,0.55)'; g.lineWidth = 2.2; g.stroke();
+    smooth(L, now); g.strokeStyle = t.main === '#eeeeea' ? '#ffffff' : shade(t.main, 0.3); g.lineWidth = 1.1; g.stroke();
+  });
+  g.restore();
+}
+function drawComet() {
+  if (!cur || !linesOn || trail.of !== cur) return;
+  g.save(); g.lineCap = 'round';
+  const B = (trail.pts.ball || []).filter(q => q.t > pt - 1.2);
+  B.push({ x: ball.x, y: ball.y, z: ball.z || 0, t: pt });
+  for (let i = 1; i < B.length; i++) {        // the ball: a comet tail that fades over a second
+    const a = P(B[i - 1].x, B[i - 1].y, B[i - 1].z), b = P(B[i].x, B[i].y, B[i].z), f = clamp(1 - (pt - B[i].t) / 1.2, 0, 1);
+    g.globalAlpha = f; g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 0.8 + 1.8 * f;
+    g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    g.strokeStyle = '#fff6a0'; g.lineWidth = 0.3 + 1.2 * f; g.stroke();
+  }
+  g.restore();
 }
 function placeKickoff() {
   pos = {};
@@ -926,15 +995,15 @@ function drawFloorPlan() {
     if (!o.n) return;
     const e = o.e, a = P(e.at0[0], e.at0[1], 0), b = P(e.at1[0], e.at1[1], 0), lofted = e.k === 'pass' && e.h > 0;
     const c = lofted ? P((e.at0[0] + e.at1[0]) / 2, (e.at0[1] + e.at1[1]) / 2, e.h * U * 2) : null;
-    g.globalAlpha = e.t <= pt ? 0.95 : 0.38;
-    g.setLineDash(e.k === 'pass' ? [2.4, 1.6] : e.k === 'run' ? [0.5, 1.5] : []);
-    [['rgba(0,0,0,0.5)', 1.6], [STEP_COL(e), 0.8]].forEach(([col, lw]) => {
+    g.globalAlpha = e.t <= pt ? 1 : 0.5;
+    g.setLineDash(e.k === 'pass' ? [3.4, 2] : e.k === 'run' ? [0.6, 2] : []);
+    [['rgba(0,0,0,0.6)', 2.5], [STEP_COL(e), 1.3]].forEach(([col, lw]) => {
       g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a.x, a.y);
       if (c) g.quadraticCurveTo(c.x, c.y, b.x, b.y); else g.lineTo(b.x, b.y);
       g.stroke();
     });
     g.setLineDash([]);
-    const from = c || a, ang = Math.atan2(b.y - from.y, b.x - from.x), hl = 3.2;
+    const from = c || a, ang = Math.atan2(b.y - from.y, b.x - from.x), hl = 4.6;
     g.fillStyle = STEP_COL(e); g.beginPath(); g.moveTo(b.x, b.y);
     g.lineTo(b.x - Math.cos(ang - 0.45) * hl, b.y - Math.sin(ang - 0.45) * hl); g.lineTo(b.x - Math.cos(ang + 0.45) * hl, b.y - Math.sin(ang + 0.45) * hl); g.closePath(); g.fill();
   });
@@ -942,13 +1011,13 @@ function drawFloorPlan() {
 }
 function drawBadges() {                       // the step numbers, a third of the way along each line
   const L = stepsOf(cur), k = curStep(L);
-  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 4.2px sans-serif';
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 5px sans-serif';
   L.forEach((o, i) => {
     if (!o.n) return;
     const e = o.e, q = P(lerp(e.at0[0], e.at1[0], 0.3), lerp(e.at0[1], e.at1[1], 0.3), 0), done = e.t <= pt;
     g.globalAlpha = done ? 1 : 0.6;
     g.fillStyle = i === k ? '#ffd23a' : done ? '#ffffff' : '#1c2234'; g.strokeStyle = '#000'; g.lineWidth = 0.5;
-    g.beginPath(); g.arc(q.x, q.y, 3, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.arc(q.x, q.y, 3.6, 0, Math.PI * 2); g.fill(); g.stroke();
     g.fillStyle = i === k || done ? '#111' : '#fff'; g.fillText(String(o.n), q.x, q.y + 0.2);
   });
   g.restore();
