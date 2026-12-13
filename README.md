@@ -22,6 +22,13 @@ ratings, the match is simulated attack by attack, and it plays out on an HD-2D p
   ("3. #10 passes to #9"), and the step list beside the playbook follows along. Step back and forward (or ← →), scrub the
   timeline, replay, loop, or ask for another version. *Ideal* runs every tactic through to a goal with no mistakes;
   *Real* plays it by the player ratings, interceptions and all
+- **Everyone's job** — on the tactics board every player has a job at every moment, not just the ones on the ball:
+  near post, far post, penalty spot, edge of the box, decoy run, stay wide, support, hold back, screen the keeper, short
+  corner, rebound… The players actually make those runs; each attacker wears his job above his head, a dashed arrow
+  shows where he is going next, and the list beside the pitch spells out what every player does right now (the
+  defenders too: who marks whom, who presses, who holds the zone). Click a player in the list or on the pitch to follow
+  just him. Players are drawn smaller so the runs read, the ball leaves a short comet tail, and the off-ball runs are
+  listed in the step list
 - **Your own teams** — the team editor makes your own players: name, number, height, all eight ratings (or one overall
   slider), and their look (skin, hair, hairstyle, headband, beard, goggles, boots). Pick the team name, town or school,
   kit colours, formation and defending style; click a position and then any player to put him there, and drag the
@@ -36,7 +43,8 @@ ratings, the match is simulated attack by attack, and it plays out on an HD-2D p
 
 ## Tests
 
-`node tools/uitest.mjs` drives the page in headless Chrome (puppeteer-core): every tactic on the tactics board, stepping,
+`node tools/uitest.mjs` drives the page in headless Chrome (puppeteer-core): every tactic on the tactics board (and that every
+player on both teams has a job at every moment), stepping,
 going back to a running match, the team editor (renaming, moving a player into another position, dragging a position),
 a match with the edited teams, saving and reloading, export and import, a malformed team file, and every format.
 `node tools/shot.mjs "index.html?teach=through" out.png` takes a screenshot (`?teach=<tactic>` opens the tactics board).

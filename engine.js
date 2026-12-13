@@ -307,6 +307,7 @@ class Game {
       const taker = pickW(O.on.filter(p => !p.sentOff && p.pos !== 'GK'), p => Math.pow(this.eff(p, 'pas'), 3));
       holder = taker;
       if (tac === 'corner') { depth = 0.995; w = rs.y >= 0 ? 0.99 : -0.99; }
+      const h0 = tl.find(x => x.k === 'hold'); if (h0) { h0.p = holder.id; h0.at = this.abs(off, depth, w); }   // the taker stands over the ball from the start
       tl.push({ t, k: 'hold', p: holder.id, at: this.abs(off, depth, w) });
       const direct = tac === 'freekick' && depth > 0.72 && Math.abs(w) < 0.5 && R() < (this.clean ? 0.3 : 0.55);
       if (direct) { this.shoot(off, holder, null, 'freekick', depth, w, tl, ev, say, () => t, v => { t = v; }, r => { next = r; }); return this.finish(off, tac, tl, ev, t, clock0, period, next); }

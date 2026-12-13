@@ -30,7 +30,22 @@ for (const tac of ['build', 'tiki', 'wing', 'cutback', 'overlap', 'through', 'on
   const r = await ev(t => { const s = document.getElementById('tTac'); s.value = t; s.dispatchEvent(new Event('change')); const c = SOCCER_UI.cur, L = SOCCER_UI.stepsOf(c);
     SOCCER_UI.seek(c.dur + 0.4); return { tac: c.tac, steps: L.filter(o => o.n).length, goal: L.some(o => o.cls === 'res'), last: L[L.length - 1].text }; }, tac);
   ok(r.tac === tac && r.steps >= 1 && r.goal, 'tactic ' + tac + ': ' + r.steps + ' steps, ends "' + r.last + '"');
+  // everyone on both teams has a job at every moment, and the attackers' list is shown
+  const j = await ev(() => {
+    const c = SOCCER_UI.cur, U = SOCCER_UI, miss = [], kinds = new Set();
+    for (let t = 0; t <= c.dur; t += 0.5) {
+      U.seek(t);
+      [0, 1].forEach(s => U.game.ts[s].on.forEach(p => { const r = s === c.off ? U.jobAt(c, p.id) : U.defJobAt(c, p.id); if (!r) miss.push(s + ':' + p.num + '@' + t); else if (s === c.off) kinds.add(r.j.key); }));
+    }
+    U.seek(c.dur * 0.5);
+    return { miss: miss.slice(0, 5), kinds: [...kinds].join(' '), rows: document.querySelectorAll('#jobList li[data-id]').length, n: U.game.ts[c.off].on.length };
+  });
+  ok(!j.miss.length && j.rows === j.n, '  every player has a job (' + j.rows + ' listed): ' + j.kinds + (j.miss.length ? ' MISSING ' + j.miss.join(',') : ''));
 }
+// click a player in the list: he is followed, and his caption names him
+const fc = await ev(() => { const li = document.querySelector('#jobList li[data-id]'); li.click(); return { id: +li.dataset.id, f: SOCCER_UI.focusId }; });
+ok(fc.id === fc.f, 'clicking a player in the job list follows him');
+await ev(() => SOCCER_UI.setFocus(SOCCER_UI.focusId));
 // step forward and back
 const sb = await ev(() => { const s = document.getElementById('tTac'); s.value = 'through'; s.dispatchEvent(new Event('change')); SOCCER_UI.seek(0); const a = []; for (let i = 0; i < 4; i++) { SOCCER_UI.stepTo(1); a.push(+SOCCER_UI.pt.toFixed(2)); } SOCCER_UI.stepTo(-1); a.push(+SOCCER_UI.pt.toFixed(2)); return a; });
 ok(sb[1] > sb[0] && sb[2] > sb[1] && sb[4] < sb[3], 'step buttons move through the play: ' + sb.join(' → '));

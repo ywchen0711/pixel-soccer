@@ -24,13 +24,13 @@ const TX = {
     kids: '兒童賽制', everyone: '輪流上場，每個人都能踢',
     mode: on => on ? '🎓 戰術教學中（回到比賽）' : '🎓 戰術教學', edit: '✏️ 編輯球隊', view: v => v === 'tv' ? '🎥 轉播視角' : '🛰 高空視角', lines: on => '✏️ 戰術線：' + (on ? '開' : '關'), full: '⛶ 全螢幕',
     teachTitle: '戰術教學', tAttack: '進攻方', tTactic: '戰術', tResult: '跑法', clean: ['理想跑完（不失誤、射門進球）', '真實（依球員能力，可能失誤）'],
-    tPrev: '⏮ 上一步', tReplay: '↺ 重播', tNext: '下一步 ⏭', tNew: '🎲 換一種跑法', tLoop: '循環播放', steps: '分解步驟', stepsWait: '播放時，這裡會一步一步列出誰把球傳給誰。',
+    tPrev: '⏮ 上一步', tReplay: '↺ 重播', tNext: '下一步 ⏭', tNew: '🎲 換一種跑法', tLoop: '循環播放', jobsTitle: '全隊任務（此刻每個人要做什麼）', jobsWait: '播放戰術時，這裡會列出每一位球員當下的任務。', jNext: '接下來：', jDef: '球場上也標出防守方', jobsHint: '點名單或球場上的球員，可以盯著他一個人看。', steps: '分解步驟', stepsWait: '播放時，這裡會一步一步列出誰把球傳給誰。',
     st: {
       pass: { short: '回傳 / 橫傳給', pass: '傳給', long: '長傳給', switch: '轉移長傳給', through: '直塞給', wall: '一腳回做給', cross: '傳中給' },
       dribble: '帶球推進', run: '無球前插，準備接球', shot: { header: '頭球攻門', penalty: '主罰十二碼', freekick: '自由球直接射門', other: '射門' },
       res: { goal: '進球！', save: '被守門員撲出', wide: '射偏', post: '擊中門柱', block: '被封阻' },
       intercept: '被抄截', tackle: '被搶斷', clear: '被解圍', offside: '越位', foul: '被犯規', out: '球出界',
-      kind: { kickoff: '開球', goalkick: '球門球', keeper: '守門員持球', throw: '界外球', corner: '角球', freekick: '自由球', penalty: '十二碼罰球', turnover: '搶回球權', offside: '越位後的自由球' }, start: '開始：'
+      kind: { kickoff: '開球', goalkick: '球門球', keeper: '守門員持球', throw: '界外球', corner: '角球', freekick: '自由球', penalty: '十二碼罰球', turnover: '搶回球權', offside: '越位後的自由球' }, start: '開始：', setup: '站位：', offball: '無球跑位：'
     },
     ed: {
       title: '✏️ 編輯球隊', team: n => '隊伍 ' + n, tname: '隊名', city: '城市 / 學校', colors: '球衣', main: '主色', alt: '副色', form: '陣型', press: '防守方式',
@@ -66,13 +66,13 @@ const TX = {
     kids: 'Youth format', everyone: 'Rolling subs: everyone plays',
     mode: on => on ? '🎓 Tactics board on (back to match)' : '🎓 Tactics board', edit: '✏️ Edit teams', view: v => v === 'tv' ? '🎥 TV view' : '🛰 High view', lines: on => '✏️ Lines: ' + (on ? 'on' : 'off'), full: '⛶ Full screen',
     teachTitle: 'Tactics board', tAttack: 'Attacking', tTactic: 'Tactic', tResult: 'Run it', clean: ['Ideal (no mistakes, the shot goes in)', 'Real (by player ratings, mistakes happen)'],
-    tPrev: '⏮ Back a step', tReplay: '↺ Replay', tNext: 'Next step ⏭', tNew: '🎲 Another version', tLoop: 'Loop', steps: 'Step by step', stepsWait: 'While it plays, every pass and run is listed here, step by step.',
+    tPrev: '⏮ Back a step', tReplay: '↺ Replay', tNext: 'Next step ⏭', tNew: '🎲 Another version', tLoop: 'Loop', jobsTitle: "Everyone's job, right now", jobsWait: "While a tactic plays, every player's job is listed here.", jNext: 'Next: ', jDef: "Show the defenders' jobs on the pitch", jobsHint: 'Click a player here or on the pitch to follow just him.', steps: 'Step by step', stepsWait: 'While it plays, every pass and run is listed here, step by step.',
     st: {
       pass: { short: 'plays it back / across to', pass: 'passes to', long: 'plays a long ball to', switch: 'switches play to', through: 'slips a through ball to', wall: 'lays it straight back to', cross: 'crosses to' },
       dribble: 'carries the ball forward', run: 'runs in behind to receive', shot: { header: 'heads at goal', penalty: 'takes the penalty', freekick: 'shoots from the free kick', other: 'shoots' },
       res: { goal: 'GOAL!', save: 'saved by the keeper', wide: 'wide', post: 'off the post', block: 'blocked' },
       intercept: 'intercepted', tackle: 'tackled', clear: 'cleared', offside: 'offside', foul: 'fouled', out: 'out of play',
-      kind: { kickoff: 'kick-off', goalkick: 'goal kick', keeper: 'the keeper has the ball', throw: 'throw-in', corner: 'corner kick', freekick: 'free kick', penalty: 'penalty kick', turnover: 'ball won back', offside: 'free kick after offside' }, start: 'Start: '
+      kind: { kickoff: 'kick-off', goalkick: 'goal kick', keeper: 'the keeper has the ball', throw: 'throw-in', corner: 'corner kick', freekick: 'free kick', penalty: 'penalty kick', turnover: 'ball won back', offside: 'free kick after offside' }, start: 'Start: ', setup: 'Positions: ', offball: 'Off the ball: '
     },
     ed: {
       title: '✏️ Edit teams', team: n => 'Team ' + n, tname: 'Name', city: 'Town / school', colors: 'Kit', main: 'Main', alt: 'Second', form: 'Formation', press: 'Defending',
@@ -435,26 +435,39 @@ function drawPlayer(p, team, at, hasBall) {
   const step = at.moving ? Math.floor(performance.now() / 110) % 2 + 1 : 0;
   const img = sprite(p, team, step), w = img.width * PZ, h = img.height * PZ, k = PZ * 2;
   const f = P(at.x, at.y, 0), fx = Math.round(f.x * S) / S, fy = Math.round(f.y * S) / S;
-  const focus = linesOn && cur && teach, key = focus && keyIds(cur).has(p.id);
+  const focus = linesOn && cur && teach, key = focus && keyIds(cur).has(p.id), atk = focus && jobSide(p) === cur.off, mine = focusId === p.id;
   g.fillStyle = p.star ? 'rgba(255,210,60,0.55)' : 'rgba(0,0,0,0.32)';
   g.beginPath(); g.ellipse(fx, fy + 0.3, (p.star ? 5.5 : 4.5) * k, 1.8 * k, 0, 0, Math.PI * 2); g.fill();
   if (key) {                                   // the players in the move stand in a ring; the rest step back
     g.strokeStyle = '#000'; g.lineWidth = 1.3; g.beginPath(); g.ellipse(fx, fy + 0.3, 7 * k, 2.8 * k, 0, 0, Math.PI * 2); g.stroke();
     g.strokeStyle = '#ffd23a'; g.lineWidth = 0.7; g.stroke();
-    if (!hasBall) overlays.push(() => {
-      g.font = `bold ${3.4 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom';
-      const label = '#' + p.num, tw = g.measureText(label).width + 2 * k;
-      g.fillStyle = 'rgba(10,10,20,0.75)'; g.fillRect(fx - tw / 2, fy - h - 3.4 * k, tw, 4 * k);
-      g.fillStyle = '#ffd23a'; g.fillText(label, fx, fy - h + 0.4 * k);
+  }
+  if (mine) {                                  // the player the coach picked: a pulsing white ring
+    const pr = 1 + 0.15 * Math.sin(performance.now() / 160);
+    g.strokeStyle = '#000'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(fx, fy + 0.3, 9 * k * pr, 3.6 * k * pr, 0, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 0.8; g.stroke();
+  }
+  if (focus && (atk || showDef || mine)) {     // every attacker wears his job above his head (defenders too, if asked)
+    const r = jobFor(p);
+    if (r) overlays.push(() => {
+      const col = KCOL[JOB[r.j.key].k], fs = (mine ? 3.8 : 3) * k;
+      g.font = `bold ${fs}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const label = '#' + p.num + (hasBall || mine ? ' ' + (lang === 'en' ? p.name.en.split(' ').pop() : p.name.zh) : '') + ' ' + jobText(r.j);
+      const tw = g.measureText(label).width + 2 * k, y = fy - h - fs * 0.55 - (hasBall ? 3 * k : 0);
+      g.globalAlpha = r.next ? 0.6 : 1;
+      g.fillStyle = atk ? 'rgba(10,10,20,0.8)' : 'rgba(60,10,16,0.8)'; g.fillRect(fx - tw / 2, y - fs * 0.6, tw, fs * 1.2);
+      g.fillStyle = col; g.fillRect(fx - tw / 2, y - fs * 0.6, 0.8 * k, fs * 1.2);
+      g.fillStyle = mine ? '#ffffff' : col; g.fillText(label, fx + 0.4 * k, y + 0.2);
+      g.globalAlpha = 1;
     });
   }
-  if (focus && !key) g.globalAlpha = 0.55;
+  if (focus && !atk && !mine && !(showDef && pressIds.has(p.id))) g.globalAlpha = showDef ? 0.8 : 0.55;
   if (at.dive) { g.save(); g.translate(fx, fy - h * 0.35); g.rotate(at.dive); g.drawImage(img, -w / 2, -h * 0.65, w, h); g.restore(); }
   else g.drawImage(img, fx - w / 2, fy - h + 1, w, h);
   g.globalAlpha = 1;
   const head = fy - h + 1;
   if (p.star) { g.fillStyle = '#ffd23a'; g.fillRect(fx - 0.5 * k, head - 3 * k, k, k); g.fillRect(fx - 1.5 * k, head - 2 * k, 3 * k, k); g.fillRect(fx - 0.5 * k, head - k, k, k); }
-  if (hasBall) overlays.push(() => {
+  if (hasBall && !(linesOn && cur && teach && (atk || showDef))) overlays.push(() => {
     g.fillStyle = '#ffe14a'; g.beginPath(); g.moveTo(fx - 2 * k, head - 6 * k); g.lineTo(fx + 2 * k, head - 6 * k); g.lineTo(fx, head - 3.5 * k); g.fill();
     const label = lang === 'en' ? p.name.en.split(' ').pop() : p.name.zh;
     g.font = `bold ${4 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom';
@@ -528,7 +541,7 @@ function draw() {
   const now = performance.now();
   g.drawImage(arenaImgs[now < cheerUntil && Math.floor(now / 170) % 2 ? 1 : 0], 0, 0);
   g.setTransform(S, 0, 0, S, 0, 0);
-  if (cur && linesOn) { drawFloorPlan(); drawTrails(); }
+  if (cur && linesOn) { drawFloorPlan(); drawTrails(); drawIntents(); }
   overlays.length = 0;
   const list = [];
   [0, 1].forEach(side => list.push({ d: F.W / 2 - F.goalW / 2 - 0.2, f: () => goal(side, false) }, { d: F.W / 2 + F.goalW / 2 + 0.2, f: () => goal(side, true) }));
@@ -548,7 +561,7 @@ function draw() {
   overlays.forEach(o => o());
   playBanner();
   if (cur && linesOn) drawBadges();
-  if (teach && cur) caption();
+  if (teach && cur) { caption(); focusCaption(); }
   g.textAlign = 'center'; g.textBaseline = 'bottom'; g.font = 'bold 7px sans-serif';
   popups.forEach(o => {
     const q = P(o.x, o.y, 0), y = q.y - 30 - o.age * 4;
@@ -604,6 +617,22 @@ function computePositions(dtGame) {
     if (cur.tac === 'buildout' && s === def && F.buildOut && (!live || pt < first.t + first.dur + 0.5)) d = Math.min(d, 1 - F.buildOut / F.L - 0.02);   // stay behind the build-out line
     target[p.id] = absPt(s, per, clamp(d, 0.01, 0.99), w + wob(i + s * 11, 0.03));
   }));
+  // everyone's job: off-ball runs for the attackers, the markers stay goal-side of their man
+  const JB = jobsOf(cur);
+  if (pt < JB.tEnd) {
+    game.ts[off].on.forEach((p, i) => {
+      const r = jobAt(cur, p.id); if (!r || r.next || !r.j.off) return;
+      if (r.j.dyn) { if (b.holder != null && b.holder !== p.id) target[p.id] = [b.x - sideDir(off, per) * 0.09 * F.L, clamp(b.y + (i % 2 ? 1 : -1) * 0.2 * F.W, 1, F.W - 1)]; }
+      else if (r.j.at) target[p.id] = [r.j.at[0], r.j.at[1] + wob(i, 0.4)];
+    });
+    if (live) {
+      const DJ = defJobs(cur), gx = sideDir(def, per) > 0 ? 0 : F.L;
+      game.ts[def].on.forEach(p => {
+        const m = DJ[p.id], a = m && m.man != null ? pos[m.man] : null; if (!a || !target[p.id] || depthOf(def, per, a.x) > 0.45) return;
+        const t0 = target[p.id]; target[p.id] = [lerp(t0[0], a.x + Math.sign(gx - a.x) * 1.4 * U, 0.7), lerp(t0[1], a.y + (F.W / 2 - a.y) * 0.1, 0.7)];
+      });
+    }
+  }
   // what the tactic makes people do: receivers run to the pass, runners make their runs, the shooter shoots, the keeper dives
   let goalEv = null;
   for (const e of cur.tl) {
@@ -616,10 +645,11 @@ function computePositions(dtGame) {
   if (b.holder != null && target[b.holder] == null) target[b.holder] = [b.x, b.y];
   // the nearest defenders press the ball
   const hold = b.holder != null ? pos[b.holder] : null;
+  pressIds = new Set();
   if (hold && live) {
     const dd = game.ts[def].on.filter(p => !p.sentOff && p.pos !== 'GK').map(p => ({ p, d: pos[p.id] ? Math.hypot(pos[p.id].x - hold.x, pos[p.id].y - hold.y) : 99 })).sort((a, c) => a.d - c.d);
     const gdir = -sideDir(def, per);
-    dd.slice(0, 2).forEach((o, k) => { target[o.p.id] = [hold.x - gdir * (2 + k * 3) * U * 0.6, hold.y + (k ? (o.p.id % 2 ? 2 : -2) * U : 0)]; });
+    dd.slice(0, 2).forEach((o, k) => { pressIds.add(o.p.id); target[o.p.id] = [hold.x - gdir * (2 + k * 3) * U * 0.6, hold.y + (k ? (o.p.id % 2 ? 2 : -2) * U : 0)]; });
   }
   if (goalEv) {                                                // celebrate in the corner
     const sc = game.ts[goalEv.side], fx = sideDir(goalEv.side, per) > 0 ? F.L - 2 : 2, fy = F.W - 2;
@@ -645,6 +675,8 @@ function keyIds(c) {                           // everyone who passes, receives,
     else if (e.k === 'dribble' || e.k === 'run' || e.k === 'shot') s.add(e.p);
   });
   s.delete(undefined); s.delete(null);
+  const JB = jobsOf(c).J;
+  Object.keys(JB).forEach(id => { if (JB[id].some(j => j.off && JOB[j.key].k === 'run')) s.add(+id); });
   return (c.keys = s);
 }
 function recordTrails() {
@@ -690,6 +722,203 @@ function drawComet() {
   }
   g.restore();
 }
+// ---------------- everyone's job: what each player does at every moment of the move ----------------
+// kinds: ball (on the ball) · run (a run to make) · sup (support) · def (stay back / defend)
+const JOB = {
+  hold: { k: 'ball', zh: ['持球', '護住球，抬頭找下一個傳球'], en: ['On the ball', 'Shield it, head up, find the next pass'] },
+  pass: { k: 'ball', zh: ['傳球', '把球傳給 {to}'], en: ['Pass', 'Pass to {to}'] },
+  recv: { k: 'ball', zh: ['接球', '跑到接球點，接 {from} 的傳球'], en: ['Receive', "Get to the spot for {from}'s pass"] },
+  behind: { k: 'run', zh: ['插身後', '從後衛身後啟動，接 {from} 的球'], en: ['In behind', "Spin in behind the defense for {from}'s ball"] },
+  dribble: { k: 'ball', zh: ['盤帶', '帶球往前推進，逼防守出來'], en: ['Dribble', 'Carry it forward and commit defenders'] },
+  run: { k: 'run', zh: ['前插', '無球前插，準備接球'], en: ['Run', 'Make the run, be ready for the ball'] },
+  shoot: { k: 'ball', zh: ['射門', '起腳射門！'], en: ['Shoot', 'Shoot!'] },
+  header: { k: 'ball', zh: ['頭槌', '高高跳起，頭球攻門'], en: ['Header', 'Attack the ball, head it at goal'] },
+  follow: { k: 'sup', zh: ['跟進', '傳完不要停，跟上去支援'], en: ['Follow', "Don't stop after the pass, follow it up"] },
+  near: { k: 'run', zh: ['前門柱', '傳中時衝到前門柱，搶第一落點'], en: ['Near post', 'Attack the near post for the first touch'] },
+  far: { k: 'run', zh: ['後門柱', '繞到後門柱，等過頂的球'], en: ['Far post', 'Arrive at the far post for the ball over the top'] },
+  spot: { k: 'run', zh: ['罰球點', '到罰球點附近，等倒三角回傳'], en: ['Penalty spot', 'Hold the penalty spot for the pull-back'] },
+  edge: { k: 'sup', zh: ['弧頂', '在禁區弧頂等第二落點，隨時補射'], en: ['Edge of box', 'Wait at the edge for the loose ball and the rebound'] },
+  decoy: { k: 'run', zh: ['掩護跑位', '斜插把中後衛帶走，替隊友拉出空間'], en: ['Decoy run', 'Run across to drag a centre-back away and open space'] },
+  surge: { k: 'run', zh: ['衝刺', '全速往前衝，形成以多打少'], en: ['Sprint', 'Sprint forward to outnumber them'] },
+  wide: { k: 'sup', zh: ['拉開', '貼著邊線站，把防守拉開'], en: ['Stay wide', 'Hug the touchline and stretch the defense'] },
+  support: { k: 'sup', zh: ['接應', '靠近持球的隊友，給他一個短傳選項'], en: ['Support', 'Get close to the ball, offer a short pass'] },
+  pin: { k: 'run', zh: ['牽制', '頂住對方中後衛，讓他不敢上前'], en: ['Pin', "Stay on the centre-backs so they can't step up"] },
+  short: { k: 'sup', zh: ['短開', '靠近角旗，準備接短開的角球'], en: ['Short option', 'Stand near the flag for a short corner'] },
+  block: { k: 'run', zh: ['擋門將', '站在門將前面，干擾他出擊'], en: ['Screen keeper', 'Stand in front of the keeper and get in his way'] },
+  rebound: { k: 'sup', zh: ['補射', '在禁區外等，球一踢出就衝進去補射'], en: ['Rebound', 'Wait outside the box, rush in when it is struck'] },
+  rest: { k: 'def', zh: ['留守', '留在後面盯住對方前鋒，防反擊'], en: ['Hold back', 'Stay back on their striker in case of a counter'] },
+  shape: { k: 'def', zh: ['補位', '跟著球往前壓，保持和隊友的距離'], en: ['Hold shape', 'Push up with the play and keep the distances'] },
+  keeper: { k: 'def', zh: ['守門', '站到禁區前沿，球被斷就出來清道'], en: ['Sweeper keeper', 'Stand high, sweep up if we lose it'] },
+  back: { k: 'def', zh: ['回防', '球丟了！馬上回到防守位置'], en: ['Get back', 'We lost it! Get back into position'] },
+  dkeep: { k: 'def', zh: ['守門', '跟著球移動，封住射門角度'], en: ['Keep goal', 'Move with the ball, narrow the angle'] },
+  press: { k: 'ball', zh: ['壓迫', '上前逼搶持球者，不讓他抬頭'], en: ['Press', "Close down the ball, don't let him look up"] },
+  mark: { k: 'def', zh: ['盯人', '盯住 {man}，站在他和球門之間'], en: ['Mark', 'Mark {man}, stay between him and the goal'] },
+  zone: { k: 'def', zh: ['守區域', '守住自己的區域，保持防線'], en: ['Zone', 'Hold your zone and the line'] }
+};
+const KCOL = { ball: '#ffd23a', run: '#ff9a3a', sup: '#7ad8ff', def: '#c8cede' };
+const LOST = ['intercept', 'tackle', 'clear', 'out', 'offside', 'foul'];
+function jobsOf(c) {
+  if (c.jobs) return c.jobs;
+  const off = c.off, per = c.period, dir = sideDir(off, per), team = game.ts[off];
+  const ev = c.tl.slice().sort((a, b) => a.t - b.t), J = {};
+  const add = (id, t, key, o) => (J[id] || (J[id] = [])).push(Object.assign({ t: Math.max(0, t), key }, o || {}));
+  const shot = ev.find(e => e.k === 'shot'), lost = ev.find(e => LOST.includes(e.k));
+  const passes = ev.filter(e => e.k === 'pass'), ballEv = ev.filter(e => ['pass', 'dribble', 'run', 'shot'].includes(e.k));
+  const delivery = shot ? passes.filter(e => e.t < shot.t).pop() : passes[passes.length - 1];
+  const tFin = delivery ? delivery.t : shot ? shot.t - 1 : ballEv.length ? ballEv[ballEv.length - 1].t : c.dur * 0.6;
+  const tBox = Math.max(0.2, tFin - 2.2), tEnd = lost ? lost.t : c.dur + 1;
+  const ref = delivery ? delivery.at0 : shot ? shot.at0 : ballEv.length ? ballEv[0].at0 : [F.L / 2, F.W / 2];
+  const side = Math.sign(ref[1] - F.W / 2) || 1;
+  // on the ball: straight from the timeline
+  const inv = new Set(), last = {}, dead = ['corner', 'freekick', 'penalty'].includes(c.tac);
+  const after = (id, t) => { const p = team.on.find(q => q.id === id); if (p) add(id, t, p.pos === 'GK' ? 'keeper' : p.pos === 'DF' ? 'shape' : 'support', p.pos === 'MF' || p.pos === 'FW' ? { dyn: 1, off: 1, quiet: 1 } : {}); };
+  let holder = null;
+  ev.forEach(e => {
+    if (e.k === 'pass') holder = null;
+    if (e.k === 'hold') {
+      if (holder != null && holder !== e.p) after(holder, e.t);   // handed it to the set-piece taker
+      holder = e.p; inv.add(e.p); add(e.p, e.t, 'hold', dead ? { at: e.at, off: 1, quiet: 1 } : {});
+    }
+    else if (e.k === 'pass') {
+      inv.add(e.from); inv.add(e.to); last[e.from] = e;
+      add(e.from, e.t - 0.6, 'pass', { to: e.to });
+      add(e.to, dead && !passes.indexOf(e) ? 0 : e.t - 1.4, e.kind === 'through' || e.kind === 'long' ? 'behind' : 'recv', Object.assign({ from: e.from, at: e.at1 }, dead && !passes.indexOf(e) ? { off: 1, quiet: 1 } : {}));
+      add(e.to, e.t + e.dur, 'hold');
+      after(e.from, e.t + 0.4);                  // once it's gone: the keeper goes back to keeping, the rest follow it
+    } else if (e.k === 'dribble') { inv.add(e.p); add(e.p, e.t, 'dribble', { at: e.at1 }); last[e.p] = e; }
+    else if (e.k === 'run') { inv.add(e.p); add(e.p, e.t - 0.3, 'run', { at: e.at1 }); }
+    else if (e.k === 'shot') { inv.add(e.p); add(e.p, e.t - 0.8, e.type === 'header' ? 'header' : 'shoot'); last[e.p] = null; }
+  });
+  Object.keys(last).forEach(id => {            // after the last touch: follow the play (defenders drop back into shape)
+    const e = last[id], p = team.on.find(q => q.id === +id); if (!e || !p || p.pos === 'GK') return;
+    const at = e.k === 'pass' ? e.at0 : e.at1, t = e.t + (e.dur || 0) + 0.6;
+    if (J[id].some(o => o.t > t && o.key !== 'support' && o.key !== 'shape' && o.key !== 'keeper')) return;
+    if (p.pos === 'DF') add(id, t, 'shape');
+    else add(id, t, 'follow', { at: [clamp(at[0] + dir * 0.1 * F.L, 1, F.L - 1), lerp(at[1], F.W / 2, 0.3)], off: 1 });
+  });
+  // off the ball: the tactic hands out the jobs, each to the nearest player who suits it
+  const D = (d, w) => absPt(off, per, d, w * side);
+  const box = [['near', tBox, 0.95, 0.12, 'FW MF'], ['far', tBox, 0.94, -0.22, 'FW MF'], ['edge', tBox, 0.8, -0.1, 'MF FW']];
+  const rest = [['rest', 0, 0.42, -0.3, 'DF'], ['rest', 0, 0.42, 0.3, 'DF']];
+  const late = Math.max(0.2, tFin - 2.5);
+  const build = [['support', 0, 0, 0, 'MF'], ['wide', 0, 0.62, 0.9, 'DF MF FW'], ['wide', 0, 0.62, -0.9, 'DF MF FW'], ['near', tBox, 0.95, 0.12, 'FW MF'], ['edge', tBox, 0.8, -0.1, 'MF'], ...rest];
+  const set = t => [['near', t, 0.955, 0.1, 'FW MF DF'], ['far', t, 0.95, -0.2, 'DF FW MF'], ['spot', t, 0.89, 0, 'FW DF MF'], ['edge', t, 0.8, 0, 'MF FW']];
+  const R = {
+    wing: [...box, ...rest], overlap: [...box, ...rest], long: [...box, ...rest],
+    switch: [['wide', 0, 0.7, -0.9, 'MF FW DF'], ...box, ...rest],
+    cutback: [['spot', tBox, 0.885, 0, 'FW MF'], ...box, ...rest],
+    through: [['decoy', late, 0.9, -0.45, 'FW MF'], ['far', tBox, 0.93, -0.2, 'FW MF'], ['edge', tBox, 0.8, 0, 'MF'], ...rest],
+    counter: [['surge', 0.3, 0.85, 0.55, 'FW MF'], ['surge', 0.3, 0.85, -0.55, 'FW MF'], ['edge', tBox, 0.78, 0, 'MF'], rest[0]],
+    build, tiki: build, buildout: build,
+    corner: [...set(0), ['block', 0, 0.975, 0, 'FW MF'], ['short', 0, 0.93, 0.85, 'MF FW'], ['rest', 0, 0.5, -0.25, 'DF'], ['rest', 0, 0.5, 0.25, 'DF']],
+    freekick: [...set(0), ...rest],
+    penalty: [['rebound', 0, 0.8, 0.3, 'FW MF'], ['rebound', 0, 0.8, -0.3, 'FW MF'], ...rest]
+  };
+  R.onetwo = R.through; R.dribble = R.through;
+  const pool = team.on.filter(p => !p.sentOff && !inv.has(p.id) && p.pos !== 'GK');
+  const home = p => { const sp = slotSpot(team.slots[p.slot] || team.slots[1]); return [sp[0] + 0.25, sp[1] * 0.85 * side]; };
+  (R[c.tac] || build).forEach(([key, t, d, w, prefs]) => {
+    if (!pool.length) return;
+    const pr = prefs.split(' ');
+    let best = null, bs = 1e9;
+    pool.forEach(p => {
+      const h = home(p), i = pr.indexOf(p.pos), s = Math.hypot((h[0] - d) * 2, h[1] - w) + (i < 0 ? 0.9 : i * 0.3) + (key === 'support' ? Math.abs(h[1]) * 0 : 0);
+      if (s < bs) { bs = s; best = p; }
+    });
+    pool.splice(pool.indexOf(best), 1);
+    add(best.id, t, key, key === 'support' ? { dyn: 1, off: 1 } : { at: D(d, w), off: 1 });
+  });
+  pool.forEach(p => add(p.id, 0, p.pos === 'DF' ? 'shape' : p.pos === 'MF' ? 'support' : 'pin',
+    p.pos === 'MF' ? { dyn: 1, off: 1 } : p.pos === 'FW' ? { at: D(0.84, home(p)[1] > 0 ? 0.25 : -0.25), off: 1 } : {}));
+  team.on.forEach(p => { if (p.pos === 'GK' && !inv.has(p.id)) add(p.id, 0, 'keeper'); });
+  if (lost) team.on.forEach(p => add(p.id, lost.t + 0.3, 'back'));
+  Object.values(J).forEach(L => L.sort((a, b) => a.t - b.t));
+  return (c.jobs = { J, tEnd, tFin, side });
+}
+function defJobs(c) {                          // the defenders: the keeper, a man each for the dangerous attackers, the rest hold their zone
+  if (c.djobs) return c.djobs;
+  const off = c.off, def = 1 - off, A = game.ts[off], Dt = game.ts[def], JB = jobsOf(c), out = {};
+  const spot = (t, p, flip) => { const sp = slotSpot(t.slots[p.slot] || t.slots[1]); return flip ? [1 - sp[0] - 0.25, sp[1]] : [sp[0] + 0.25, sp[1]]; };
+  const threats = A.on.filter(p => p.pos !== 'GK' && !p.sentOff && (p.pos === 'FW' || (JB.J[p.id] || []).some(j => JOB[j.key].k !== 'def')));
+  const ds = Dt.on.filter(p => !p.sentOff).sort((a, b) => slotSpot(Dt.slots[a.slot] || Dt.slots[1])[0] - slotSpot(Dt.slots[b.slot] || Dt.slots[1])[0]);
+  const taken = new Set();
+  ds.forEach(p => {
+    if (p.pos === 'GK') { out[p.id] = { key: 'dkeep' }; return; }
+    const h = spot(Dt, p, false); let best = null, bs = 0.55;
+    threats.forEach(a => { if (taken.has(a.id)) return; const q = spot(A, a, true), s = Math.hypot((q[0] - h[0]) * 1.6, q[1] - h[1]); if (s < bs) { bs = s; best = a; } });
+    if (best) { taken.add(best.id); out[p.id] = { key: 'mark', man: best.id }; } else out[p.id] = { key: 'zone' };
+  });
+  return (c.djobs = out);
+}
+let pressIds = new Set(), focusId = null, showDef = false;
+function jobAt(c, id) {                        // this player's job now (or, if his part hasn't started, the next one)
+  const L = jobsOf(c).J[id];
+  if (!L || !L.length) return null;
+  let j = null; for (const o of L) if (o.t <= pt + 1e-6) j = o;
+  return j ? { j, next: false } : { j: L[0], next: true };
+}
+function defJobAt(c, id) { if (pressIds.has(id) && pt < jobsOf(c).tEnd) return { j: { key: 'press' }, next: false }; const d = defJobs(c)[id]; return d ? { j: d, next: false } : null; }
+function jobText(j, long) {
+  const s = JOB[j.key][lang][long ? 1 : 0];
+  return long ? s.replace('{to}', who(j.to)).replace('{from}', who(j.from)).replace('{man}', who(j.man)) : s;
+}
+function jobSide(p) { return game.ts[cur.off].on.includes(p) ? cur.off : 1 - cur.off; }
+function jobFor(p) { return jobSide(p) === cur.off ? jobAt(cur, p.id) : defJobAt(cur, p.id); }
+// arrows from each attacker to where his job sends him (faint until it is time to go)
+function drawIntents() {
+  if (!cur || !teach) return;
+  g.save(); g.lineCap = 'round';
+  game.ts[cur.off].on.forEach(p => {
+    const r = jobAt(cur, p.id), a = pos[p.id]; if (!r || !a || !r.j.at || r.j.key === 'back') return;
+    const to = r.j.at, dd = Math.hypot(to[0] - a.x, to[1] - a.y); if (dd < 1.2 * U) return;
+    const A = P(a.x, a.y, 0), B = P(to[0], to[1], 0), col = KCOL[JOB[r.j.key].k], ang = Math.atan2(B.y - A.y, B.x - A.x);
+    g.globalAlpha = r.next ? 0.35 : (focusId == null || focusId === p.id ? 0.95 : 0.4);
+    g.setLineDash([1.6, 1.2]); g.strokeStyle = 'rgba(0,0,0,0.6)'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(A.x, A.y); g.lineTo(B.x, B.y); g.stroke();
+    g.strokeStyle = col; g.lineWidth = 0.7; g.stroke(); g.setLineDash([]);
+    g.fillStyle = col; g.beginPath(); g.moveTo(B.x, B.y);
+    g.lineTo(B.x - Math.cos(ang - 0.5) * 2.6, B.y - Math.sin(ang - 0.5) * 2.6); g.lineTo(B.x - Math.cos(ang + 0.5) * 2.6, B.y - Math.sin(ang + 0.5) * 2.6); g.closePath(); g.fill();
+    g.beginPath(); g.ellipse(B.x, B.y, 1.6, 0.7, 0, 0, Math.PI * 2); g.strokeStyle = col; g.lineWidth = 0.4; g.stroke();
+  });
+  g.restore();
+}
+// the job list beside the pitch: every player, what he does right now
+let jobsSig = '', jobsTab = 0;
+function renderJobs() {
+  const box = $('jobs'); if (!box) return;
+  if (!teach || !cur) { if (jobsSig !== 'none') { jobsSig = 'none'; $('jobList').innerHTML = '<li class="wait">' + esc(T('jobsWait')) + '</li>'; } return; }
+  const sd = jobsTab ? 1 - cur.off : cur.off, team = game.ts[sd];
+  const rows = team.on.filter(p => !p.sentOff).map(p => {
+    const r = sd === cur.off ? jobAt(cur, p.id) : defJobAt(cur, p.id); return { p, r };
+  }).sort((a, b) => (a.p.pos === 'GK' ? -1 : 0) - (b.p.pos === 'GK' ? -1 : 0) || ['GK', 'DF', 'MF', 'FW'].indexOf(a.p.pos) - ['GK', 'DF', 'MF', 'FW'].indexOf(b.p.pos));
+  const sig = lang + sd + focusId + '|' + rows.map(o => o.p.id + (o.r ? o.r.j.key + o.r.next + (o.r.j.man || '') + (o.r.j.to || '') : '')).join(',');
+  if (sig === jobsSig) return;
+  const prev = {}; [].forEach.call($('jobList').children, li => { prev[li.dataset.id] = li.dataset.k; });
+  jobsSig = sig;
+  $('jobsAtk').textContent = tn(teams[cur.off]); $('jobsDef').textContent = tn(teams[1 - cur.off]);
+  $('jobsAtk').classList.toggle('on', !jobsTab); $('jobsDef').classList.toggle('on', !!jobsTab);
+  $('jobList').innerHTML = rows.map(({ p, r }) => {
+    const k = r ? JOB[r.j.key].k : 'def', key = r ? r.j.key + (r.j.man || '') + (r.j.to || '') : '';
+    return '<li data-id="' + p.id + '" data-k="' + key + '" class="' + (r && r.next ? 'next ' : '') + (p.id === focusId ? 'focus ' : '') + (prev[p.id] != null && prev[p.id] !== key ? 'chg' : '') + '">' +
+      '<i style="background:' + KCOL[k] + '"></i><b>#' + p.num + '</b><span class="who">' + esc(nm(p)) + '<small>' + POS_NAME[lang][p.pos] + '</small></span>' +
+      '<span class="tk">' + (r ? (r.next ? '<em>' + esc(T('jNext')) + '</em>' : '') + '<strong>' + esc(jobText(r.j)) + '</strong> ' + esc(jobText(r.j, true)) : '') + '</span></li>';
+  }).join('');
+}
+function focusCaption() {                      // the chosen player's job, as a line above the subtitle
+  if (focusId == null || !cur) return;
+  const p = byId(focusId); if (!p) return;
+  const r = jobFor(p); if (!r) return;
+  const text = '#' + p.num + ' ' + nm(p) + (lang === 'en' ? ': ' : '：') + (r.next ? T('jNext') : '') + jobText(r.j) + ' — ' + jobText(r.j, true);
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  let fs = 5; g.font = 'bold ' + fs + 'px sans-serif';
+  while (g.measureText(text).width > 290 && fs > 3.5) { fs -= 0.5; g.font = 'bold ' + fs + 'px sans-serif'; }
+  const w = g.measureText(text).width + 10, y = H - 24;
+  g.fillStyle = 'rgba(8,10,22,0.86)'; g.fillRect(W / 2 - w / 2, y - fs * 0.9, w, fs * 1.8);
+  g.fillStyle = KCOL[JOB[r.j.key].k]; g.fillRect(W / 2 - w / 2, y - fs * 0.9, 1.5, fs * 1.8);
+  g.fillStyle = '#ffffff'; g.fillText(text, W / 2, y + 0.3);
+  g.restore();
+}
+function setFocus(id) { focusId = id === focusId ? null : id; jobsSig = ''; if (focusId != null && cur) { const p = byId(focusId); if (p) jobsTab = jobSide(p) === cur.off ? 0 : 1; } }
 function placeKickoff() {
   pos = {};
   [0, 1].forEach(s => game.ts[s].on.forEach(p => {
@@ -756,7 +985,7 @@ function frame() {
   tick(dt);
   if (cur && playing && !(teach && pt >= cur.dur + 0.4)) computePositions(dt * speed);
   if (teach && cur && document.activeElement !== $('tScrub')) $('tScrub').value = Math.round(pt / (cur.dur + 0.4) * 1000);
-  drawSteps();
+  drawSteps(); renderJobs();
   draw(); drawPlaybook(); renderBoard();
   requestAnimationFrame(frame);
 }
@@ -921,7 +1150,7 @@ function renderAll() {
   $('fx').textContent = T('fx')(fxOn && canFilter); $('fx').disabled = !canFilter;
   $('mode').textContent = T('mode')(teach); $('mode').classList.toggle('on', teach); $('edit').textContent = T('edit');
   $('view').textContent = T('view')(view); $('lines').textContent = T('lines')(linesOn); $('full').textContent = T('full');
-  $('teach').hidden = !teach; $('board').hidden = teach; $('sim').hidden = teach; $('next').hidden = teach;
+  $('teach').hidden = !teach; $('board').hidden = teach; $('sim').hidden = teach; $('next').hidden = teach; $('jobs').hidden = !teach;
   if (teach) fillTeach();
   stepsShown = null;
   [].forEach.call($('fmt').options, o => { const f = FORMATS[o.value]; o.textContent = o.value + ' · ' + f.age[lang]; });
@@ -966,10 +1195,14 @@ function stepsOf(c) {
     else if (e.k === 'foul') out.push({ t: e.t, text: '→ ' + E.foul(who(e.p), { on: who(e.on) }), cls: 'res bad' });
     else if (e.k === 'out') out.push({ t: e.t, text: '→ ' + ST.out, cls: 'res bad' });
   });
+  const JB = jobsOf(c), grp = {};
+  Object.keys(JB.J).forEach(id => JB.J[id].forEach(j => { if (j.off && !j.quiet && j.t < JB.tEnd) { const k = j.t < 0.3 ? '0' : j.t.toFixed(1); (grp[k] || (grp[k] = [])).push('#' + (byIdIn(c, +id) || {}).num + ' ' + jobText(j)); } }));
+  Object.keys(grp).forEach(t => out.push({ t: +t + 0.001, text: (+t < 0.3 ? ST.setup : ST.offball) + grp[t].join('、'), cls: 'job' }));
   out.sort((a, b) => a.t - b.t);
   out.lang = lang;
   return (c.steps = out);
 }
+function byIdIn(c, id) { return game.ts[c.off].on.find(p => p.id === id); }
 function curStep(L) { let k = -1; L.forEach((o, i) => { if (o.t <= pt + 1e-6) k = i; }); return k; }
 function drawSteps() {
   const ol = $('pbSteps');
@@ -1073,7 +1306,7 @@ function leaveTeach() {
   if (!teach) return;
   teach = false; clearTimeout(loopTimer); loopTimer = 0;
   ({ game, cur, pt, pos, ball, logShown, shownTl } = stash); speed = stash.speed; $('speed').value = String(speed);
-  popups = []; stash = null; tGame = null;
+  popups = []; stash = null; tGame = null; focusId = null; jobsSig = '';
   setPlaying(false); renderAll();
 }
 function stepTo(dir) {
@@ -1331,6 +1564,21 @@ $('edit').onclick = () => { setPlaying(false); openEditor(); };
 ['tSide', 'tTac', 'tClean'].forEach(id => { $(id).onchange = () => newDemo(true); });
 $('tReplay').onclick = () => { seek(0); setPlaying(true); };
 $('tNew').onclick = () => newDemo(true);
+$('jobList').onclick = e => { const li = e.target.closest('li[data-id]'); if (li) setFocus(+li.dataset.id); };
+$('jobsAtk').onclick = () => { jobsTab = 0; jobsSig = ''; };
+$('jobsDef').onclick = () => { jobsTab = 1; jobsSig = ''; };
+$('jDefChk').onchange = () => { showDef = $('jDefChk').checked; };
+cv.addEventListener('click', e => {             // click a player on the pitch to follow him
+  if (!teach || !cur || !game) return;
+  const rc = cv.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W, y = (e.clientY - rc.top) / rc.height * H;
+  let best = null, bd = 1e9;
+  [0, 1].forEach(sd => game.ts[sd].on.forEach(p => {
+    const a = pos[p.id]; if (!a) return;
+    const f = P(a.x, a.y, 0), hh = 30 * PZ, dx = Math.abs(x - f.x), dy = f.y - y;
+    if (dx < 7 * PZ + 2 && dy > -2 && dy < hh + 2) { const d = dx + Math.abs(dy - hh / 2) * 0.5; if (d < bd) { bd = d; best = p; } }
+  }));
+  if (best) setFocus(best.id); else if (focusId != null) setFocus(focusId);
+});
 $('tPrev').onclick = () => stepTo(-1);
 $('tNext').onclick = () => stepTo(1);
 $('tScrub').oninput = e => { if (!cur) return; setPlaying(false); seek(+e.target.value / 1000 * (cur.dur + 0.4)); };
@@ -1377,5 +1625,5 @@ if (qs.has('auto')) setPlaying(true);
 if (qs.has('teach')) { enterTeach(); if (TACTICS[qs.get('teach')]) { $('tTac').value = qs.get('teach'); newDemo(true); } }
 if (qs.has('warp')) { const n = +qs.get('warp') * 60; setPlaying(true); for (let i = 0; i < n; i++) { tick(1 / 60); if (cur) computePositions(speed / 60); } }
 requestAnimationFrame(frame);
-window.SOCCER_UI = { get game() { return game; }, get cur() { return cur; }, get pt() { return pt; }, get teams() { return teams; }, tick, computePositions, seek, stepTo, openEditor, enterTeach, leaveTeach, readTeams, stepsOf };
+window.SOCCER_UI = { get game() { return game; }, get cur() { return cur; }, get pt() { return pt; }, get teams() { return teams; }, tick, computePositions, seek, stepTo, openEditor, enterTeach, leaveTeach, readTeams, stepsOf, jobsOf, jobAt, defJobAt, setFocus, get focusId() { return focusId; } };
 })();
