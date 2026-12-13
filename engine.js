@@ -34,6 +34,7 @@ function parseForm(f) {                       // '4-2-3-1' → slots from the ba
 }
 // where a formation slot stands in its own half when the ball is in the middle: depth 0 (own goal) … 1 (their goal), width −1 … 1
 function slotSpot(s) {
+  if (s.spot) return s.spot;                  // a coach's own spot for this slot
   if (s.pos === 'GK') return [0.03, 0];
   const depth = s.lines === 1 ? 0.4 : 0.2 + (s.line / (s.lines - 1)) * 0.3, w = s.of === 1 ? 0 : -0.78 + 1.56 * s.k / (s.of - 1);
   return [depth, w];
@@ -76,6 +77,8 @@ const PROFILE = {
   FW: { pac: 8, sho: 14, pas: 0, dri: 8, def: -14, phy: 2, gk: -40, hgt: 180 }
 };
 let PID = 1;
+const seenId = id => { if (id >= PID) PID = id + 1; };   // keep new ids clear of saved ones
+const newId = () => PID++;
 const newStats = () => ({ G: 0, MIN: 0, GL: 0, A: 0, SH: 0, SOT: 0, PA: 0, PC: 0, TK: 0, SV: 0, FL: 0, YC: 0, RC: 0, OFF: 0 });
 function genPlayer(pos, tier, fmt) {
   const pr = PROFILE[pos], r = {};
@@ -110,10 +113,12 @@ function genStar(name, pos) {
 // every match puts them on random teams and random starting slots (a star might even end up in goal)
 function addStars(teams) {
   const slots = [];
-  teams.forEach((t, ti) => parseForm(t.form).forEach((s, pi) => slots.push({ ti, pi, w: s.pos === 'GK' ? 0.5 : 1 })));
+  teams.forEach((t, ti) => { if (!t.custom) parseForm(t.form).forEach((s, pi) => slots.push({ ti, pi, w: s.pos === 'GK' ? 0.5 : 1 })); });
+  if (!slots.length) return teams;                 // a coach's own teams play without the four super players
   STARS.forEach(name => {
     if (teams.some(t => t.roster.some(p => p.star && p.name.en === name.en))) return;
     const free = slots.filter(s => !teams[s.ti].roster[s.pi].star);
+    if (!free.length) return;
     const s = pickW(free, x => x.w), t = teams[s.ti], old = t.roster[s.pi], star = genStar(name, old.pos);
     star.num = old.num; star.team = t; star.hgt = old.hgt + 4;
     t.roster[s.pi] = star;
@@ -180,6 +185,7 @@ class Game {
   }
   initTeam(t, side) {
     const slots = parseForm(t.form);
+    if (t.spots) slots.forEach((s, i) => { const sp = t.spots[i]; if (sp && Number.isFinite(sp[0]) && Number.isFinite(sp[1])) s.spot = [clamp(sp[0], 0.01, 0.6), clamp(sp[1], -1, 1)]; });
     t.roster.forEach(p => { p.g = newStats(); p.e = 100; p.on = false; p.sentOff = false; p.yellow = 0; });
     const on = slots.map((s, i) => t.roster[i]);
     on.forEach((p, i) => { p.on = true; p.slot = i; p.starter = true; });
@@ -207,6 +213,7 @@ class Game {
 
   chooseTactic(off, rs) {
     const F = this.fmt, T = this.ts[off];
+    if (this.force) return this.force;
     if (rs.kind === 'corner') return 'corner';
     if (rs.kind === 'penalty') return 'penalty';
     if (rs.kind === 'freekick' && rs.x > 0.66) return 'freekick';
@@ -245,7 +252,7 @@ class Game {
       result = 'lost';
     };
     const foulCheck = (dribbling) => {
-      if (R() > (dribbling ? 0.06 : 0.011)) return false;
+      if (this.clean || R() > (dribbling ? 0.06 : 0.011)) return false;
       const by = this.near(def, 1 - depth, -w, { rate: 'phy' }), inBox = depth > 1 - F.box[0] / F.L && Math.abs(w) < F.box[1] / F.W;
       by.g.FL++; D.st.FL++;
       tl.push({ t, k: 'foul', p: by.id, on: holder.id, at: this.abs(off, depth, w) });
@@ -266,7 +273,7 @@ class Game {
       holder.g.PA++; O.st.PA++;
       tl.push({ t, k: 'pass', from: holder.id, to: to.id, at0, at1, dur, h: h || 0, kind });
       t += dur;
-      if (R() > pr) { depth = nd; w = nw; t += 0.2; lose(R() < 0.25 ? 'out' : 'intercept', at1); return false; }
+      if (!this.clean && R() > pr) { depth = nd; w = nw; t += 0.2; lose(R() < 0.25 ? 'out' : 'intercept', at1); return false; }
       holder.g.PC++; O.st.PC++;
       lastPasser = holder; holder = to; depth = nd; w = nw;
       tl.push({ t, k: 'hold', p: holder.id, at: at1 });
@@ -281,7 +288,7 @@ class Game {
       t += dur;
       depth = nd; w = nw;
       if (foulCheck(true)) return false;
-      if (R() > pr) { lose('tackle', at1); return false; }
+      if (!this.clean && R() > pr) { lose('tackle', at1); return false; }
       lastPasser = null;
       return true;
     };
@@ -301,7 +308,7 @@ class Game {
       holder = taker;
       if (tac === 'corner') { depth = 0.995; w = rs.y >= 0 ? 0.99 : -0.99; }
       tl.push({ t, k: 'hold', p: holder.id, at: this.abs(off, depth, w) });
-      const direct = tac === 'freekick' && depth > 0.72 && Math.abs(w) < 0.5 && R() < 0.55;
+      const direct = tac === 'freekick' && depth > 0.72 && Math.abs(w) < 0.5 && R() < (this.clean ? 0.3 : 0.55);
       if (direct) { this.shoot(off, holder, null, 'freekick', depth, w, tl, ev, say, () => t, v => { t = v; }, r => { next = r; }); return this.finish(off, tac, tl, ev, t, clock0, period, next); }
       const aerial = F.heading && R() < 0.75;
       const target = aerial ? pickW(O.on.filter(p => !p.sentOff && p.pos !== 'GK' && p !== holder), p => Math.pow(this.eff(p, 'phy') + (p.hgt - 170) * 0.5, 2)) : this.near(off, 0.88, 0, { not: [holder] });
@@ -316,7 +323,8 @@ class Game {
     // keep the ball first: safe passes across the back and midfield before the tactic starts
     if (tac !== 'counter') {
       const recycle = { tiki: 6, build: 4, buildout: 2, wing: 3, cutback: 2, overlap: 3, switch: 3, onetwo: 2, through: 2, long: 0, dribble: 1 }[tac] || 1;
-      const n = Math.max(0, Math.round(recycle * (F.n >= 11 ? 1.3 : F.n >= 9 ? 1 : 0.55) + (F.n >= 11 ? 1 : 0) + gauss() * 1.3));
+      let n = Math.max(0, Math.round(recycle * (F.n >= 11 ? 1.3 : F.n >= 9 ? 1 : 0.55) + (F.n >= 11 ? 1 : 0) + gauss() * 1.3))
+      if (this.demo) n = Math.min(n, tac === 'tiki' ? 4 : 1);          // on the coach's board, get to the tactic itself
       for (let i = 0; i < n && !result; i++) {
         if (foulCheck(false)) break;
         const nw = (R() - 0.5) * 1.6, dd = (R() - 0.5) * 0.08;
@@ -335,7 +343,7 @@ class Game {
     if (!result) {
       const fin = FINISH[tac];
       const offside = (target) => {
-        if (F.offside === 'none') return false;
+        if (F.offside === 'none' || this.clean) return false;
         if (F.offside === 'buildout' && target < 1 - F.buildOut / F.L) return false;
         return R() < 0.12;
       };
@@ -352,7 +360,7 @@ class Game {
           next = { side: def, kind: 'offside', x: 1 - (depth + td), y: -tw };
           result = 'offside';
         } else if (pass(runner, kind, td, tw, kind === 'long' ? 4 : 0)) {
-          if (kind === 'long' && R() > clamp(0.5 + (this.eff(holder, 'phy') - this.avg(def, 'phy', 'DF')) * 0.01, 0.25, 0.85)) lose('intercept', this.abs(off, depth, w));
+          if (kind === 'long' && !this.clean && R() > clamp(0.5 + (this.eff(holder, 'phy') - this.avg(def, 'phy', 'DF')) * 0.01, 0.25, 0.85)) lose('intercept', this.abs(off, depth, w));
           else this.shoot(off, holder, lastPasser, kind === 'long' ? 'long' : 'oneonone', depth, w, tl, ev, say, () => t, v => { t = v; }, r => { next = r; });
         }
       } else if (fin === 'cross' || fin === 'cutback') {
@@ -373,6 +381,22 @@ class Game {
     }
     return this.finish(off, tac, tl, ev, t, clock0, period, next);
   }
+  // one attack run on demand, for the coach's tactics board: the given team, the given tactic, from a fitting restart.
+  // clean = nobody makes a mistake and the shot goes in, so the whole tactic plays out.
+  play(side, tac, clean) {
+    const F = this.fmt, y = R() < 0.5 ? -1 : 1;
+    const start = {
+      corner: { kind: 'corner', x: 0.99, y }, penalty: { kind: 'penalty', x: 1 - F.spot / F.L, y: 0 }, freekick: { kind: 'freekick', x: 0.76, y: (R() - 0.5) * 0.5 },
+      buildout: { kind: 'goalkick', x: 0.05, y: 0 }, build: { kind: 'keeper', x: 0.04, y: 0 }, long: { kind: 'keeper', x: 0.04, y: 0 },
+      counter: { kind: 'turnover', x: 0.36, y: (R() - 0.5) * 0.6 }
+    }[tac] || { kind: 'turnover', x: 0.3, y: (R() - 0.5) * 0.8 };
+    this.demo = true; this.force = tac; this.clean = !!clean; this.over = false;
+    this.poss = side; this.restart = start; this.clock = 0; this.period = 1;
+    this.ts.forEach(T => T.on.forEach(p => { p.e = 100; }));
+    const r = this.step();
+    this.force = null; this.clean = false;
+    return r;
+  }
   card(side, p, chance, say, tl, t) {
     if (!this.fmt.cards || R() > chance * (this.fmt.n < 11 ? 0.5 : 1)) return;
     p.yellow++; p.g.YC++; this.ts[side].st.YC++;
@@ -386,7 +410,7 @@ class Game {
     const F = this.fmt, def = 1 - off, O = this.ts[off], gk = this.keeper(def), at0 = this.abs(off, depth, w);
     let t = getT();
     const clearP = { edge: 0.3, box: 0.4, header: 0.42, cutback: 0.42, oneonone: 0.3, close: 0.4, long: 0.4, corner: 0.5 }[type] || 0;
-    if (R() < clamp(clearP + (F.n >= 11 ? 0.06 : 0) + (this.avg(def, 'def', 'DF') - 62) * 0.004, 0, 0.75)) {        // the defense clears it before the shot
+    if (!this.clean && R() < clamp(clearP + (F.n >= 11 ? 0.06 : 0) + (this.avg(def, 'def', 'DF') - 62) * 0.004, 0, 0.75)) {        // the defense clears it before the shot
       const by = this.near(def, 1 - depth, -w, { rate: 'def' });
       by.g.TK++;
       tl.push({ t, k: 'clear', p: shooter.id, by: by.id, at: at0 });
@@ -406,7 +430,8 @@ class Game {
     const blockP = type === 'edge' ? 0.22 : type === 'penalty' || type === 'freekick' ? 0 : 0.1;
     const roll = R();
     let res;
-    if (roll < blockP) res = 'block';
+    if (this.clean) res = 'goal';
+    else if (roll < blockP) res = 'block';
     else if (R() < xg) res = 'goal';
     else res = R() < 0.31 ? 'save' : R() < 0.12 ? 'post' : 'wide';
     const ty = F.W / 2 + (R() - 0.5) * F.goalW * (res === 'wide' ? 1.8 : 0.85), tz = res === 'wide' && R() < 0.5 ? F.goalH * (1.1 + R() * 0.6) : R() * F.goalH * 0.9;
@@ -450,6 +475,7 @@ class Game {
     this.clock += t;
     // substitutions at quarter breaks, and every few minutes in youth soccer so everyone plays
     const evAfter = [];
+    if (this.demo) { if (next) { this.poss = next.side; this.restart = next; } ev.forEach(e => this.log.push(e)); return { log: ev, tl, dur: t, clock0, period, off, tac }; }
     this.minutes(t);
     if (next) { this.poss = next.side; this.restart = next; }
     else { this.poss = 1 - off; this.restart = { kind: 'turnover', x: 0.3, y: 0 }; }
@@ -508,7 +534,7 @@ class Game {
   }
 }
 
-const api = { FORMATS, TACTICS, ROUTES, POS, POS_NAME, RATINGS, Game, makeMatch, makeTeam, addStars, parseForm, slotSpot, newStats, ovr, setRandom, STARS };
+const api = { FORMATS, TACTICS, ROUTES, FINISH, PROFILE, genPlayer, genName, TEAMS, CITIES, newId, seenId, POS, POS_NAME, RATINGS, Game, makeMatch, makeTeam, addStars, parseForm, slotSpot, newStats, ovr, setRandom, STARS };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 root.SOCCER = api;
 })(typeof window !== 'undefined' ? window : globalThis);

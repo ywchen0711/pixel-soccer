@@ -22,6 +22,26 @@ const TX = {
     stats: { POS: '控球率', SH: '射門', SOT: '射正', CK: '角球', FL: '犯規', OFF: '越位', YC: '黃牌', RC: '紅牌', PA: '傳球成功率', XG: '預期進球 xG' },
     popup: { goal: '進球！', save: '撲救！', offside: '越位', foul: '犯規', clear: '解圍', corner: '角球', post: '中柱！', block: '封阻', buildout: '建構線！', tackle: '搶斷', intercept: '抄截', yellow: '黃牌', red: '紅牌' },
     kids: '兒童賽制', everyone: '輪流上場，每個人都能踢',
+    mode: on => on ? '🎓 戰術教學中（回到比賽）' : '🎓 戰術教學', edit: '✏️ 編輯球隊', view: v => v === 'tv' ? '🎥 轉播視角' : '🛰 高空視角', lines: on => '✏️ 戰術線：' + (on ? '開' : '關'), full: '⛶ 全螢幕',
+    teachTitle: '戰術教學', tAttack: '進攻方', tTactic: '戰術', tResult: '跑法', clean: ['理想跑完（不失誤、射門進球）', '真實（依球員能力，可能失誤）'],
+    tPrev: '⏮ 上一步', tReplay: '↺ 重播', tNext: '下一步 ⏭', tNew: '🎲 換一種跑法', tLoop: '循環播放', steps: '分解步驟', stepsWait: '播放時，這裡會一步一步列出誰把球傳給誰。',
+    st: {
+      pass: { short: '回傳 / 橫傳給', pass: '傳給', long: '長傳給', switch: '轉移長傳給', through: '直塞給', wall: '一腳回做給', cross: '傳中給' },
+      dribble: '帶球推進', run: '無球前插，準備接球', shot: { header: '頭球攻門', penalty: '主罰十二碼', freekick: '自由球直接射門', other: '射門' },
+      res: { goal: '進球！', save: '被守門員撲出', wide: '射偏', post: '擊中門柱', block: '被封阻' },
+      intercept: '被抄截', tackle: '被搶斷', clear: '被解圍', offside: '越位', foul: '被犯規', out: '球出界',
+      kind: { kickoff: '開球', goalkick: '球門球', keeper: '守門員持球', throw: '界外球', corner: '角球', freekick: '自由球', penalty: '十二碼罰球', turnover: '搶回球權', offside: '越位後的自由球' }, start: '開始：'
+    },
+    ed: {
+      title: '✏️ 編輯球隊', team: n => '隊伍 ' + n, tname: '隊名', city: '城市 / 學校', colors: '球衣', main: '主色', alt: '副色', form: '陣型', press: '防守方式',
+      lineup: '先發與站位', lineupHelp: '點一個位置，再點右邊名單裡的球員就能換上場；拖曳圓點可以把位置移到任何地方。', resetSpots: '重設站位',
+      roster: '球員名單', add: '＋ 新增球員', del: '刪除這位球員', num: '背號', name: '名字', pos: '位置', hgt: '身高', ovr: '總評', starter: '先發', bench: '板凳',
+      player: '球員', overall: '整體能力', overallHelp: '拉這條會依位置重新設定全部能力', look: '外型', skin: '膚色', hair: '髮色', style: '髮型', band: '頭帶', beard: '鬍子', goggles: '護目鏡', boots: '球鞋',
+      none: '無', teamCol: '隊色', yes: '有', apply: '✔ 套用並開始新比賽', cancel: '取消', export: '⬇ 匯出球隊', import: '⬆ 匯入球隊', random: '🎲 隨機一隊',
+      hint: '球隊會存在這台電腦的瀏覽器裡；匯出成檔案可以帶到別台電腦或分享給其他教練。', minPlayers: n => '至少要有 ' + n + ' 位球員', badFile: '這個檔案不是像素足球的球隊檔',
+      fmtWarn: (a, b) => '這個檔案是 ' + a + ' 的球隊，目前賽制是 ' + b + '。要切換到 ' + a + ' 嗎？', confirmNew: '重新組隊會取代你編輯的球隊（可以先匯出）。確定嗎？',
+      styles: { short: '短髮', buzz: '平頭', afro: '爆炸頭', spiky: '刺蝟頭', bun: '包頭', mohawk: '莫霍克', bald: '光頭', long: '長髮', rows: '辮子' }, newName: '新球員'
+    },
     ev: {
       goal: (p, e) => '⚽ ' + p + ' 進球！' + (e.type === 'penalty' ? '（十二碼）' : e.type === 'header' ? '（頭球）' : e.type === 'freekick' ? '（自由球直接破門）' : '') + (e.ast ? '（' + e.ast + ' 助攻）' : ''),
       save: (p, e) => e.by + ' 撲出 ' + p + ' 的射門！', blocked: p => p + ' 的射門被擋下', clear: (p, e) => e.by + ' 解圍，化解 ' + p + ' 的威脅',
@@ -44,6 +64,26 @@ const TX = {
     stats: { POS: 'Possession', SH: 'Shots', SOT: 'On target', CK: 'Corners', FL: 'Fouls', OFF: 'Offsides', YC: 'Yellow', RC: 'Red', PA: 'Pass accuracy', XG: 'Expected goals' },
     popup: { goal: 'GOAL!', save: 'SAVE!', offside: 'OFFSIDE', foul: 'FOUL', clear: 'CLEARED', corner: 'CORNER', post: 'POST!', block: 'BLOCKED', buildout: 'BUILD-OUT!', tackle: 'TACKLE', intercept: 'INTERCEPTED', yellow: 'YELLOW', red: 'RED' },
     kids: 'Youth format', everyone: 'Rolling subs: everyone plays',
+    mode: on => on ? '🎓 Tactics board on (back to match)' : '🎓 Tactics board', edit: '✏️ Edit teams', view: v => v === 'tv' ? '🎥 TV view' : '🛰 High view', lines: on => '✏️ Lines: ' + (on ? 'on' : 'off'), full: '⛶ Full screen',
+    teachTitle: 'Tactics board', tAttack: 'Attacking', tTactic: 'Tactic', tResult: 'Run it', clean: ['Ideal (no mistakes, the shot goes in)', 'Real (by player ratings, mistakes happen)'],
+    tPrev: '⏮ Back a step', tReplay: '↺ Replay', tNext: 'Next step ⏭', tNew: '🎲 Another version', tLoop: 'Loop', steps: 'Step by step', stepsWait: 'While it plays, every pass and run is listed here, step by step.',
+    st: {
+      pass: { short: 'plays it back / across to', pass: 'passes to', long: 'plays a long ball to', switch: 'switches play to', through: 'slips a through ball to', wall: 'lays it straight back to', cross: 'crosses to' },
+      dribble: 'carries the ball forward', run: 'runs in behind to receive', shot: { header: 'heads at goal', penalty: 'takes the penalty', freekick: 'shoots from the free kick', other: 'shoots' },
+      res: { goal: 'GOAL!', save: 'saved by the keeper', wide: 'wide', post: 'off the post', block: 'blocked' },
+      intercept: 'intercepted', tackle: 'tackled', clear: 'cleared', offside: 'offside', foul: 'fouled', out: 'out of play',
+      kind: { kickoff: 'kick-off', goalkick: 'goal kick', keeper: 'the keeper has the ball', throw: 'throw-in', corner: 'corner kick', freekick: 'free kick', penalty: 'penalty kick', turnover: 'ball won back', offside: 'free kick after offside' }, start: 'Start: '
+    },
+    ed: {
+      title: '✏️ Edit teams', team: n => 'Team ' + n, tname: 'Name', city: 'Town / school', colors: 'Kit', main: 'Main', alt: 'Second', form: 'Formation', press: 'Defending',
+      lineup: 'Starting line-up and positions', lineupHelp: 'Click a position, then a player in the list to put him there; drag a dot to move that position anywhere.', resetSpots: 'Reset positions',
+      roster: 'Squad', add: '+ Add a player', del: 'Delete this player', num: 'No.', name: 'Name', pos: 'Pos', hgt: 'Height', ovr: 'OVR', starter: 'Starting', bench: 'Bench',
+      player: 'Player', overall: 'Overall', overallHelp: 'Moving this resets every rating for the position', look: 'Look', skin: 'Skin', hair: 'Hair colour', style: 'Hair', band: 'Headband', beard: 'Beard', goggles: 'Goggles', boots: 'Boots',
+      none: 'none', teamCol: 'team colour', yes: 'yes', apply: '✔ Apply and start a new match', cancel: 'Cancel', export: '⬇ Export teams', import: '⬆ Import teams', random: '🎲 Random team',
+      hint: 'Teams are kept in this browser; export them to a file to use on another computer or share with other coaches.', minPlayers: n => 'A team needs at least ' + n + ' players', badFile: 'That file is not a Pixel Soccer team file',
+      fmtWarn: (a, b) => 'These are ' + a + ' teams and the format is ' + b + '. Switch to ' + a + '?', confirmNew: 'New teams replace the teams you edited (you can export them first). Go ahead?',
+      styles: { short: 'short', buzz: 'buzz cut', afro: 'afro', spiky: 'spiky', bun: 'bun', mohawk: 'mohawk', bald: 'bald', long: 'long', rows: 'braids' }, newName: 'New player'
+    },
     ev: {
       goal: (p, e) => '⚽ GOAL! ' + p + (e.type === 'penalty' ? ' from the spot' : e.type === 'header' ? ' with a header' : e.type === 'freekick' ? ' straight from the free kick' : '') + (e.ast ? ' (assist ' + e.ast + ')' : ''),
       save: (p, e) => e.by + ' saves from ' + p + '!', blocked: p => p + '’s shot is blocked', clear: (p, e) => e.by + ' clears the danger from ' + p,
@@ -74,21 +114,21 @@ let lang = 'zh';
 try { const q = (typeof location !== 'undefined' && (location.search.match(/[?&]lang=(zh|en)(?![a-z])/) || [])[1]); if (q) localStorage.setItem('soccer.lang', q); const l = q || localStorage.getItem('soccer.lang'); if (l === 'en' || l === 'zh') lang = l; else if (!/^zh/i.test(navigator.language || 'zh')) lang = 'en'; } catch (e) { /* private mode */ }
 const T = k => TX[lang][k];
 const nm = p => (p.name[lang] || p.name.zh);
-const tn = t => (t.city[lang] || t.city.zh) + (lang === 'en' ? ' ' : '') + (t.name[lang] || t.name.zh);
+const tn = t => { const c = t.city ? (t.city[lang] || t.city.zh || '') : '', n = t.name[lang] || t.name.zh || ''; return c ? c + (lang === 'en' ? ' ' : '') + n : n; };
 const star = p => p.star ? ' <span class="star">★</span>' : '';
-const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------------- teams (saved per format so records carry over) ----------------
 let fmtKey = '11v11';
 try { const f = localStorage.getItem('soccer.fmt'); if (FORMATS[f]) fmtKey = f; } catch (e) { /* ignore */ }
-const KEYS = ['name', 'main', 'alt', 'trim', 'city', 'W', 'D', 'L', 'form', 'fmt', 'press'];
-const PKEYS = ['id', 'name', 'num', 'pos', 'hgt', 'r', 's', 'star'];
+const KEYS = ['name', 'main', 'alt', 'trim', 'city', 'W', 'D', 'L', 'form', 'fmt', 'press', 'custom', 'spots'];
+const PKEYS = ['id', 'name', 'num', 'pos', 'hgt', 'r', 's', 'star', 'lk'];
 function saveTeams() { try { localStorage.setItem('soccer.teams.' + fmtKey, JSON.stringify(teams.map(t => Object.assign(Object.fromEntries(KEYS.map(k => [k, t[k]])), { roster: t.roster.map(p => Object.fromEntries(PKEYS.map(k => [k, p[k]]))) })))); } catch (e) { /* ignore */ } }
 function loadTeams() {
   try {
     const d = JSON.parse(localStorage.getItem('soccer.teams.' + fmtKey));
     if (!d || d.length !== 2) return null;
-    return addStars(d.map(td => { const t = Object.assign({}, td); t.roster = td.roster.map(pd => Object.assign({}, pd, { team: t, g: newStats(), s: Object.assign(newStats(), pd.s) })); return t; }));
+    return addStars(d.map(td => { const t = Object.assign({}, td); t.roster = td.roster.map(pd => { SOCCER.seenId(pd.id); return Object.assign({}, pd, { team: t, g: newStats(), s: Object.assign(newStats(), pd.s) }); }); return t; }));
   } catch (e) { return null; }
 }
 
@@ -97,12 +137,23 @@ let pos = {}, ball = { x: 52, y: 34, z: 0, holder: null }, popups = [], F = FORM
 
 // ---------------- the pitch: an HD-2D diorama, the camera high above the near touchline ----------------
 const cv = $('court'), g = cv.getContext('2d');
-const S = 4, PZ = 0.72, W = 320, H = 200;
-let CAM = null, CC = 0, CS = 0, U = 1;                    // U: meters per "hoops foot" (the framing is the same for every pitch size)
+const S = 4, W = 320, H = 200;
+let CAM = null, CC = 0, CS = 0, U = 1, PZ = 0.72;        // U: meters per "hoops foot" (the framing is the same for every pitch size)
+// two cameras: the TV view from the stand, and a high tactics view; both are zoomed so the pitch fills the picture
+const VIEWS = { tv: { th: 47, h: 80, back: 34, top: 50 }, high: { th: 66, h: 95, back: 20, top: 16 } };
+let view = 'tv';
+try { if (VIEWS[localStorage.getItem('soccer.view')]) view = localStorage.getItem('soccer.view'); } catch (e) { /* ignore */ }
 function setCamera() {
   U = F.W / 50;
-  CAM = { th: 50 * Math.PI / 180, h: 90 * U, back: 40 * U, foc: 290, cx: 160, cy: 100 };
+  const V = VIEWS[view];
+  CAM = { th: V.th * Math.PI / 180, h: V.h * U, back: V.back * U, foc: 1, cx: 160, cy: 0 };
   CC = Math.cos(CAM.th); CS = Math.sin(CAM.th);
+  const rel = (x, y) => { const rF = F.W - y + CAM.back, rZ = -CAM.h, d = rF * CC - rZ * CS, up = rF * CS + rZ * CC; return { x: (x - F.L / 2) / d, y: -up / d }; };
+  const near = rel(-2, F.W + 1), far = rel(0, -1), bottom = 194;
+  CAM.foc = Math.min(152 / -near.x, (bottom - V.top) / (near.y - far.y));
+  CAM.cy = bottom - CAM.foc * near.y;
+  const mid = rel(F.L / 2 + 1, F.W / 2);
+  PZ = 0.72 * (CAM.foc * mid.x * U) / 2.62;               // players grow with the zoom (2.62 px per unit was the old framing)
 }
 function P(x, y, z) {                     // pitch meters (x along, y 0 far touchline – W near, z up) → logical px; s = px per meter
   const rF = F.W - y + CAM.back, rZ = (z || 0) - CAM.h, d = rF * CC - rZ * CS, up = rF * CS + rZ * CC;
@@ -318,6 +369,7 @@ function look(p) {
   const L = { skin: Math.floor(r() * SKINS.length), hair: r() < 0.92 ? Math.floor(r() * 5) : 5, style: STYLES[Math.floor(r() * STYLES.length)], beard: !kid && r() < 0.2, band: r() < 0.2 ? 'team' : null, goggles: r() < 0.05, boots: BOOTS[Math.floor(r() * BOOTS.length)] };
   if (p.star) Object.assign(L, { beard: false, goggles: false }, STAR_LOOK[p.name.en] || {}, { boots: '#ffd23a' });
   if (kid && p.star && p.name.en === 'Jeff Chen') L.beard = true;
+  if (p.lk) Object.assign(L, p.lk);                          // the coach's own choices
   return (p.look = L);
 }
 const DIGITS = { 0: ['111', '101', '101', '101', '111'], 1: ['010', '110', '010', '010', '111'], 2: ['111', '001', '111', '100', '111'], 3: ['111', '001', '011', '001', '111'],
@@ -326,7 +378,7 @@ const DIGITS = { 0: ['111', '101', '101', '101', '111'], 1: ['010', '110', '010'
 const GK_KITS = ['#c6f02a', '#ff8a1a', '#9a5ae0', '#2ad0c0', '#f0f0f0'];
 function kitOf(p, team) {
   if (p.pos !== 'GK') return { shirt: team.main, shorts: team.alt, socks: team.main, trim: team.trim, num: team.alt };
-  const k = GK_KITS.find(c => c !== team.main && c !== teams[1 - teams.indexOf(team)].main) || '#c6f02a';
+  const other = (teams || []).find(t => t !== team && t.main !== team.main), k = GK_KITS.find(c => c !== team.main && (!other || c !== other.main)) || '#c6f02a';
   return { shirt: k, shorts: '#202028', socks: k, trim: '#202028', num: '#202028', gloves: true };
 }
 const spriteCache = {};
@@ -463,6 +515,7 @@ function draw() {
   const now = performance.now();
   g.drawImage(arenaImgs[now < cheerUntil && Math.floor(now / 170) % 2 ? 1 : 0], 0, 0);
   g.setTransform(S, 0, 0, S, 0, 0);
+  if (cur && linesOn) drawFloorPlan();
   overlays.length = 0;
   const list = [];
   [0, 1].forEach(side => list.push({ d: F.W / 2 - F.goalW / 2 - 0.2, f: () => goal(side, false) }, { d: F.W / 2 + F.goalW / 2 + 0.2, f: () => goal(side, true) }));
@@ -476,11 +529,13 @@ function draw() {
   const fx = fxOn && canFilter;
   if (fx) tiltShift();
   g.setTransform(S, 0, 0, S, 0, 0);
-  scoreBoard();
+  if (!teach) scoreBoard();
   if (fx) glow();
   g.setTransform(S, 0, 0, S, 0, 0);
   overlays.forEach(o => o());
   playBanner();
+  if (cur && linesOn) drawBadges();
+  if (teach && cur) caption();
   g.textAlign = 'center'; g.textBaseline = 'bottom'; g.font = 'bold 7px sans-serif';
   popups.forEach(o => {
     const q = P(o.x, o.y, 0), y = q.y - 30 - o.age * 4;
@@ -608,6 +663,14 @@ function tick(dt) {
     if (e.k === 'phase' && e.tac === 'buildout') popup(PU.buildout, at[0], at[1], '#fff09a');
     if (e.k === 'intercept' || e.k === 'tackle') popup(PU[e.k], at[0], at[1], '#9dffb0');
   }
+  if (teach) {
+    if (pt >= cur.dur + 0.4) {
+      pt = cur.dur + 0.4;
+      if ($('tLoop').checked) { if (!loopTimer) loopTimer = setTimeout(() => { loopTimer = 0; if (teach && playing && cur) seek(0); }, 1500); }
+      else setPlaying(false);
+    }
+    return;
+  }
   while (logShown < cur.log.length && cur.log[logShown].t != null && cur.log[logShown].t <= pt) showEvent(cur.log[logShown++]);
   if (pt >= cur.dur + 0.4) {
     while (logShown < cur.log.length) showEvent(cur.log[logShown++]);
@@ -622,7 +685,9 @@ let last = performance.now();
 function frame() {
   const now = performance.now(), dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
   tick(dt);
-  if (cur) computePositions(dt * speed);
+  if (cur && playing && !(teach && pt >= cur.dur + 0.4)) computePositions(dt * speed);
+  if (teach && cur && document.activeElement !== $('tScrub')) $('tScrub').value = Math.round(pt / (cur.dur + 0.4) * 1000);
+  drawSteps();
   draw(); drawPlaybook(); renderBoard();
   requestAnimationFrame(frame);
 }
@@ -671,16 +736,17 @@ function drawPlaybook() {
   }));
   pg.fillStyle = '#ffffff'; pg.strokeStyle = '#111'; pg.lineWidth = 1; pg.beginPath(); pg.arc(X(ball.x), Y(ball.y), 4, 0, Math.PI * 2); pg.fill(); pg.stroke();
 }
-function drawPitchLines(m, sx, sy, Wb, Hb) {
-  pg.strokeStyle = 'rgba(255,255,255,0.85)'; pg.lineWidth = 1.6;
-  pg.strokeRect(m, m, Wb - 2 * m, Hb - 2 * m);
-  pg.beginPath(); pg.moveTo(Wb / 2, m); pg.lineTo(Wb / 2, Hb - m); pg.stroke();
-  pg.beginPath(); pg.arc(Wb / 2, Hb / 2, (F.n >= 11 ? 9.15 : 5) * sx, 0, Math.PI * 2); pg.stroke();
+function drawPitchLines(m, sx, sy, Wb, Hb, c) {
+  c = c || pg;
+  c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 1.6;
+  c.strokeRect(m, m, Wb - 2 * m, Hb - 2 * m);
+  c.beginPath(); c.moveTo(Wb / 2, m); c.lineTo(Wb / 2, Hb - m); c.stroke();
+  c.beginPath(); c.arc(Wb / 2, Hb / 2, (F.n >= 11 ? 9.15 : 5) * sx, 0, Math.PI * 2); c.stroke();
   [0, 1].forEach(sd => {
     const x0 = sd ? Wb - m - F.box[0] * sx : m;
-    pg.strokeRect(x0, Hb / 2 - F.box[1] / 2 * sy, F.box[0] * sx, F.box[1] * sy);
-    pg.fillStyle = '#ffffff'; pg.fillRect(sd ? Wb - m : m - 3, Hb / 2 - F.goalW / 2 * sy, 3, F.goalW * sy);
-    if (F.buildOut) { pg.save(); pg.setLineDash([4, 4]); pg.strokeStyle = 'rgba(255,240,160,0.9)'; const bx = sd ? Wb - m - F.buildOut * sx : m + F.buildOut * sx; pg.beginPath(); pg.moveTo(bx, m); pg.lineTo(bx, Hb - m); pg.stroke(); pg.restore(); }
+    c.strokeRect(x0, Hb / 2 - F.box[1] / 2 * sy, F.box[0] * sx, F.box[1] * sy);
+    c.fillStyle = '#ffffff'; c.fillRect(sd ? Wb - m : m - 3, Hb / 2 - F.goalW / 2 * sy, 3, F.goalW * sy);
+    if (F.buildOut) { c.save(); c.setLineDash([4, 4]); c.strokeStyle = 'rgba(255,240,160,0.9)'; const bx = sd ? Wb - m - F.buildOut * sx : m + F.buildOut * sx; c.beginPath(); c.moveTo(bx, m); c.lineTo(bx, Hb - m); c.stroke(); c.restore(); }
   });
 }
 
@@ -695,14 +761,14 @@ function addLog(o) {
 function eventText(e) {
   const E = TX[lang].ev;
   if (e.k === 'play') return '<span class="pl">' + T('playRun') + esc(TACTICS[e.tac].name[lang]) + '</span>';
-  if (e.k === 'sub') return E.sub(null, { innName: nm(e.inn) + (e.inn.star ? '★' : ''), outName: nm(e.out) });
+  if (e.k === 'sub') return E.sub(null, { innName: esc(nm(e.inn)) + (e.inn.star ? '★' : ''), outName: esc(nm(e.out)) });
   if (e.k === 'corner' || e.k === 'buildout') return E[e.k]();
   const f = E[e.k]; if (!f || !e.p) return null;
   return f(esc(nm(e.p)) + (e.p.star ? '★' : ''), Object.assign({}, e, { by: e.by && esc(nm(e.by)), ast: e.ast && esc(nm(e.ast)), on: e.on && esc(nm(e.on)) }));
 }
 function showEvent(e) {
-  if (e.k === 'periodEnd') { addLog({ cls: 'period', tm: '', text: T('period')(e.period, F) + ' ' + (lang === 'zh' ? '結束' : 'ends') + '　' + tn(teams[0]) + ' ' + e.score[0] + ' – ' + e.score[1] + ' ' + tn(teams[1]) }); return; }
-  if (e.k === 'final') { addLog({ cls: 'period', tm: '', text: T('final') + '：' + (e.winner < 0 ? (lang === 'zh' ? '雙方戰平' : 'a draw') : tn(teams[e.winner]) + (lang === 'zh' ? ' 獲勝！' : ' win!')) }); return; }
+  if (e.k === 'periodEnd') { addLog({ cls: 'period', tm: '', text: T('period')(e.period, F) + ' ' + (lang === 'zh' ? '結束' : 'ends') + '　' + esc(tn(teams[0])) + ' ' + e.score[0] + ' – ' + e.score[1] + ' ' + esc(tn(teams[1])) }); return; }
+  if (e.k === 'final') { addLog({ cls: 'period', tm: '', text: T('final') + '：' + (e.winner < 0 ? (lang === 'zh' ? '雙方戰平' : 'a draw') : esc(tn(teams[e.winner])) + (lang === 'zh' ? ' 獲勝！' : ' win!')) }); return; }
   if (e.k === 'play' && !['corner', 'penalty', 'freekick', 'buildout', 'counter'].includes(e.tac) && Math.random() < 0.6) return;    // keep the log readable
   const text = eventText(e); if (!text) return;
   const team = teams[e.side];
@@ -774,6 +840,7 @@ function renderSide() {
 }
 function setPlaying(on) {
   playing = on;
+  if (teach) { $('play').textContent = on ? T('pause') : T('play'); $('play').disabled = false; return; }
   $('play').textContent = game && game.over ? T('play') : on ? T('pause') : (cur || (game && game.log.length) ? T('resume') : T('play'));
   $('play').disabled = !!(game && game.over);
 }
@@ -783,6 +850,11 @@ function renderAll() {
   document.title = T('title') + ' · ' + (lang === 'zh' ? 'Pixel Soccer' : '像素足球');
   $('sim').textContent = T('sim'); $('next').textContent = T('next'); $('newTeams').textContent = T('newTeams'); $('lang').textContent = T('lang');
   $('fx').textContent = T('fx')(fxOn && canFilter); $('fx').disabled = !canFilter;
+  $('mode').textContent = T('mode')(teach); $('mode').classList.toggle('on', teach); $('edit').textContent = T('edit');
+  $('view').textContent = T('view')(view); $('lines').textContent = T('lines')(linesOn); $('full').textContent = T('full');
+  $('teach').hidden = !teach; $('board').hidden = teach; $('sim').hidden = teach; $('next').hidden = teach;
+  if (teach) fillTeach();
+  stepsShown = null;
   [].forEach.call($('fmt').options, o => { const f = FORMATS[o.value]; o.textContent = o.value + ' · ' + f.age[lang]; });
   setPlaying(playing);
   arenaImgs = null; pbShown = undefined; renderBoard.last = null; renderBoard.cards = null;
@@ -798,13 +870,404 @@ function newGame(fresh) {
   game = new Game(teams[0], teams[1], fmtKey);
   cur = null; pt = 0; popups = []; logShown = 0;
   $('log').innerHTML = '';
-  addLog({ cls: 'period', tm: '', text: (lang === 'zh' ? '開球 — ' : 'Kick-off — ') + tn(teams[0]) + ' vs ' + tn(teams[1]) + ' · ' + fmtKey });
+  addLog({ cls: 'period', tm: '', text: (lang === 'zh' ? '開球 — ' : 'Kick-off — ') + esc(tn(teams[0])) + ' vs ' + esc(tn(teams[1])) + ' · ' + fmtKey });
   setPlaying(false); $('next').disabled = true;
   placeKickoff(); renderAll();
 }
 
+// ---------------- the tactics board: pick a tactic, play it at any speed, step through it ----------------
+let teach = false, stash = null, tGame = null, loopTimer = 0, stepsShown = null, stepsCur = -2, linesOn = true;
+try { if (localStorage.getItem('soccer.lines') === 'off') linesOn = false; } catch (e) { /* ignore */ }
+function who(id) { for (const t of game.teams) { const p = t.roster.find(q => q.id === id); if (p) return '#' + p.num + ' ' + nm(p); } return '?'; }
+// the attack as numbered steps (passes, dribbles, runs, the shot) with what happened in between
+function stepsOf(c) {
+  if (c.steps && c.steps.lang === lang) return c.steps;
+  const ST = T('st'), E = TX[lang].ev, out = [], ph = c.tl.find(e => e.k === 'phase');
+  if (ph) out.push({ t: 0, text: ST.start + (ST.kind[ph.kind] || ph.kind) + ' · ' + TACTICS[c.tac].name[lang], cls: 'kind' });
+  let n = 0;
+  c.tl.slice().sort((a, b) => a.t - b.t).forEach(e => {
+    if (e.k === 'pass') out.push({ t: e.t, n: ++n, e, text: who(e.from) + ' ' + (ST.pass[e.kind] || ST.pass.pass) + ' ' + who(e.to) });
+    else if (e.k === 'dribble') out.push({ t: e.t, n: ++n, e, text: who(e.p) + ' ' + ST.dribble });
+    else if (e.k === 'run') out.push({ t: e.t, n: ++n, e, text: who(e.p) + ' ' + ST.run });
+    else if (e.k === 'shot') {
+      out.push({ t: e.t, n: ++n, e, text: who(e.p) + ' ' + (ST.shot[e.type] || ST.shot.other) });
+      out.push({ t: e.t + e.dur, text: '→ ' + ST.res[e.res] + (e.res === 'save' ? ' (' + who(e.gk) + ')' : ''), cls: e.res === 'goal' ? 'res' : 'res bad' });
+    } else if (e.k === 'intercept' || e.k === 'tackle' || e.k === 'clear') out.push({ t: e.t, text: '→ ' + E[e.k](who(e.p), { by: who(e.by) }), cls: 'res bad' });
+    else if (e.k === 'offside') out.push({ t: e.t, text: '→ ' + E.offside(who(e.p)), cls: 'res bad' });
+    else if (e.k === 'foul') out.push({ t: e.t, text: '→ ' + E.foul(who(e.p), { on: who(e.on) }), cls: 'res bad' });
+    else if (e.k === 'out') out.push({ t: e.t, text: '→ ' + ST.out, cls: 'res bad' });
+  });
+  out.sort((a, b) => a.t - b.t);
+  out.lang = lang;
+  return (c.steps = out);
+}
+function curStep(L) { let k = -1; L.forEach((o, i) => { if (o.t <= pt + 1e-6) k = i; }); return k; }
+function drawSteps() {
+  const ol = $('pbSteps');
+  if (!cur) { if (stepsShown === null) { stepsShown = 'wait'; ol.innerHTML = '<li>' + esc(T('stepsWait')) + '</li>'; } return; }
+  const L = stepsOf(cur);
+  if (stepsShown !== cur) {
+    stepsShown = cur; stepsCur = -2;
+    ol.innerHTML = L.map(o => '<li class="' + (o.cls || '') + '"><b>' + (o.n || '·') + '</b><span>' + esc(o.text) + '</span></li>').join('');
+  }
+  const k = curStep(L);
+  if (k !== stepsCur) {
+    stepsCur = k;
+    [].forEach.call(ol.children, (li, i) => { li.classList.toggle('done', i <= k); li.classList.toggle('on', i === k); });
+    const on = ol.children[k]; if (on) ol.scrollTop = Math.max(0, on.offsetTop - ol.clientHeight / 2);
+  }
+}
+const STEP_COL = e => e.k === 'pass' ? (e.h > 2 ? '#9ad8ff' : '#ffffff') : e.k === 'dribble' ? '#ffe14a' : e.k === 'run' ? '#ffb43a' : '#ff4a4a';
+// the tactic drawn on the grass itself: dashed passes (lofted ones curve up), solid dribbles, dotted runs, the shot in red
+function drawFloorPlan() {
+  const L = stepsOf(cur);
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  L.forEach(o => {
+    if (!o.n) return;
+    const e = o.e, a = P(e.at0[0], e.at0[1], 0), b = P(e.at1[0], e.at1[1], 0), lofted = e.k === 'pass' && e.h > 0;
+    const c = lofted ? P((e.at0[0] + e.at1[0]) / 2, (e.at0[1] + e.at1[1]) / 2, e.h * U * 2) : null;
+    g.globalAlpha = e.t <= pt ? 0.95 : 0.38;
+    g.setLineDash(e.k === 'pass' ? [2.4, 1.6] : e.k === 'run' ? [0.5, 1.5] : []);
+    [['rgba(0,0,0,0.5)', 1.6], [STEP_COL(e), 0.8]].forEach(([col, lw]) => {
+      g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(a.x, a.y);
+      if (c) g.quadraticCurveTo(c.x, c.y, b.x, b.y); else g.lineTo(b.x, b.y);
+      g.stroke();
+    });
+    g.setLineDash([]);
+    const from = c || a, ang = Math.atan2(b.y - from.y, b.x - from.x), hl = 3.2;
+    g.fillStyle = STEP_COL(e); g.beginPath(); g.moveTo(b.x, b.y);
+    g.lineTo(b.x - Math.cos(ang - 0.45) * hl, b.y - Math.sin(ang - 0.45) * hl); g.lineTo(b.x - Math.cos(ang + 0.45) * hl, b.y - Math.sin(ang + 0.45) * hl); g.closePath(); g.fill();
+  });
+  g.restore();
+}
+function drawBadges() {                       // the step numbers, a third of the way along each line
+  const L = stepsOf(cur), k = curStep(L);
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 4.2px sans-serif';
+  L.forEach((o, i) => {
+    if (!o.n) return;
+    const e = o.e, q = P(lerp(e.at0[0], e.at1[0], 0.3), lerp(e.at0[1], e.at1[1], 0.3), 0), done = e.t <= pt;
+    g.globalAlpha = done ? 1 : 0.6;
+    g.fillStyle = i === k ? '#ffd23a' : done ? '#ffffff' : '#1c2234'; g.strokeStyle = '#000'; g.lineWidth = 0.5;
+    g.beginPath(); g.arc(q.x, q.y, 3, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = i === k || done ? '#111' : '#fff'; g.fillText(String(o.n), q.x, q.y + 0.2);
+  });
+  g.restore();
+}
+function caption() {                          // the step being played, as a subtitle under the pitch
+  const L = stepsOf(cur), o = L[curStep(L)];
+  if (!o) return;
+  const text = (o.n ? o.n + '. ' : '') + o.text;
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  let fs = 6.5; g.font = 'bold ' + fs + 'px sans-serif';
+  while (g.measureText(text).width > 290 && fs > 4) { fs -= 0.5; g.font = 'bold ' + fs + 'px sans-serif'; }
+  const w = g.measureText(text).width + 12, y = H - 9;
+  g.fillStyle = 'rgba(8,10,22,0.86)'; g.fillRect(W / 2 - w / 2, y - fs * 0.9, w, fs * 1.8);
+  g.fillStyle = o.cls && o.cls.includes('bad') ? '#ff9a9a' : o.cls === 'res' ? '#ffd23a' : '#ffffff';
+  g.fillText(text, W / 2, y + 0.3);
+  g.restore();
+}
+function cloneTeam(t) { const c = Object.assign({}, t); c.roster = t.roster.map(p => Object.assign({}, p, { team: c, g: newStats() })); return c; }
+function tacticsFor() { return Object.keys(TACTICS).filter(k => k !== 'buildout' || F.buildOut); }
+function fillTeach() {
+  const keep = { side: $('tSide').value, tac: $('tTac').value, clean: $('tClean').value };
+  $('tSide').innerHTML = [0, 1].map(i => '<option value="' + i + '">' + esc(tn(teams[i])) + ' · ' + teams[i].form + '</option>').join('');
+  $('tTac').innerHTML = tacticsFor().map(k => '<option value="' + k + '">' + esc(TACTICS[k].name[lang]) + '</option>').join('');
+  $('tClean').innerHTML = T('clean').map((x, i) => '<option value="' + i + '">' + esc(x) + '</option>').join('');
+  if (keep.side) $('tSide').value = keep.side;
+  if (keep.tac && tacticsFor().includes(keep.tac)) $('tTac').value = keep.tac;
+  if (keep.clean) $('tClean').value = keep.clean;
+}
+function seek(t) {                            // replay the attack from the start up to time t (players move as they would have)
+  if (!cur) return;
+  t = clamp(t, 0, cur.dur + 0.4);
+  pos = {}; pt = 0; popups = []; shownTl = 0;
+  computePositions(0);
+  while (pt < t - 1e-6) { const d = Math.min(1 / 30, t - pt); pt += d; computePositions(d); }
+  while (shownTl < cur.tl.length && cur.tl[shownTl].t <= pt) shownTl++;
+}
+function newDemo(auto) {
+  clearTimeout(loopTimer); loopTimer = 0;
+  cur = tGame.play(+$('tSide').value || 0, $('tTac').value, $('tClean').value !== '1');
+  seek(0); setPlaying(auto !== false);
+}
+function enterTeach() {
+  if (teach || !teams) return;
+  stash = { game, cur, pt, pos, ball, logShown, shownTl, speed };
+  setPlaying(false);
+  teach = true;
+  tGame = new Game(cloneTeam(teams[0]), cloneTeam(teams[1]), fmtKey);
+  game = tGame; speed = 1; $('speed').value = '1';
+  renderAll();
+  newDemo(true);
+}
+function leaveTeach() {
+  if (!teach) return;
+  teach = false; clearTimeout(loopTimer); loopTimer = 0;
+  ({ game, cur, pt, pos, ball, logShown, shownTl } = stash); speed = stash.speed; $('speed').value = String(speed);
+  popups = []; stash = null; tGame = null;
+  setPlaying(false); renderAll();
+}
+function stepTo(dir) {
+  if (!cur) return;
+  const L = stepsOf(cur), k = curStep(L);
+  setPlaying(false);
+  if (dir > 0) { const o = L[k + 1]; seek(o ? o.t + 0.02 : cur.dur + 0.4); }
+  else { const o = L[k - 1]; seek(o && k > 0 ? o.t + 0.02 : 0); }
+}
+
+// ---------------- the team editor: your own players, names, kits, formation and positions ----------------
+const FORMS = {
+  11: ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '4-1-4-1', '3-4-3', '5-3-2', '4-5-1', '4-3-2-1', '5-4-1', '4-1-2-1-2'],
+  9: ['3-2-3', '3-3-2', '2-3-3', '3-1-3-1', '2-4-2', '3-4-1', '4-3-1'], 7: ['2-3-1', '3-2-1', '2-1-2-1', '3-1-2', '2-2-2', '1-3-2'],
+  6: ['2-2-1', '3-1-1', '2-1-2', '1-2-2', '1-3-1'], 5: ['2-1-1', '1-2-1', '2-2', '1-1-2', '3-1']
+};
+const BANDS = [null, 'team', '#ffffff', '#e03030', '#2f6fde', '#2e9e44', '#ff7aa0', '#ffd23a'];
+let ed = null, edDrag = null;
+const ET = () => T('ed');
+function draftOf(t) {
+  return { name: Object.assign({}, t.name), city: Object.assign({ zh: '', en: '' }, t.city), main: t.main, alt: t.alt, trim: t.trim || '#ffffff', form: t.form, press: t.press || 'mid',
+    spots: t.spots ? t.spots.map(a => a.slice()) : null, W: t.W || 0, D: t.D || 0, L: t.L || 0,
+    roster: t.roster.map(p => ({ id: p.id, name: Object.assign({}, p.name), num: p.num, pos: p.pos, hgt: p.hgt, r: Object.assign({}, p.r), s: Object.assign(newStats(), p.s), star: !!p.star, lk: p.lk ? Object.assign({}, p.lk) : null })) };
+}
+function syncPos(d) { parseForm(d.form).forEach((s, i) => { if (d.roster[i]) d.roster[i].pos = s.pos; }); }
+function setOverall(p, v) {
+  const pr = SOCCER.PROFILE[p.pos] || {};
+  SOCCER.RATINGS.forEach(k => { p.r[k] = Math.round(clamp(v + (pr[k] || 0) * 0.6, 1, 99)); });
+  p.r.gk = p.pos === 'GK' ? Math.round(clamp(v + 4, 1, 99)) : Math.round(clamp(v * 0.3, 5, 40));
+  p.r.sta = Math.round(clamp(v + 5, 1, 99));
+}
+function redrawLook(p) { delete p.look; Object.keys(spriteCache).forEach(k => { if (k.startsWith(p.id + '|')) delete spriteCache[k]; }); }
+function openEditor(drafts) {
+  if (!teams) return;
+  ed = { teams: drafts || teams.map(draftOf), ti: 0, slot: null, sel: null };
+  ed.sel = ed.teams[0].roster[0].id;
+  renderEditor();
+  if (!$('editor').open) $('editor').showModal();
+}
+const edTeam = () => ed.teams[ed.ti];
+const edPlayer = () => edTeam().roster.find(p => p.id === ed.sel) || edTeam().roster[0];
+const opt = (v, label, cur2) => '<option value="' + esc(v) + '"' + (String(v) === String(cur2) ? ' selected' : '') + '>' + esc(label) + '</option>';
+function renderEditor() {
+  const E = ET(), d = edTeam(), forms = FORMS[F.n].concat(F.forms, [d.form]).filter((f, i, a) => a.indexOf(f) === i);
+  $('editor').innerHTML = '<div class="ed"><div class="ed-head"><h2>' + E.title + ' · ' + fmtKey + '</h2>' +
+    ed.teams.map((t, i) => '<button class="tabbtn' + (i === ed.ti ? ' on' : '') + '" data-team="' + i + '"><span style="color:' + t.main + '">■</span> ' + esc(tn(t) || E.team(i + 1)) + '</button>').join('') + '</div>' +
+    '<div class="ed-body"><div>' +
+    '<fieldset><legend>' + E.team(ed.ti + 1) + '</legend><div class="row"><label>' + E.tname + ' <input type="text" id="eName" maxlength="16" value="' + esc(d.name[lang] || d.name.zh) + '"></label>' +
+    '<label>' + E.city + ' <input type="text" id="eCity" maxlength="16" value="' + esc(d.city[lang] || d.city.zh || '') + '"></label></div>' +
+    '<div class="row"><label>' + E.colors + ' ' + E.main + ' <input type="color" id="eMain" value="' + d.main + '"></label><label>' + E.alt + ' <input type="color" id="eAlt" value="' + d.alt + '"></label>' +
+    '<label>' + E.form + ' <select id="eForm">' + forms.map(f => opt(f, f, d.form)).join('') + '</select></label>' +
+    '<label>' + E.press + ' <select id="ePress">' + ['high', 'mid', 'low'].map(k => opt(k, T('press')[k], d.press)).join('') + '</select></label></div></fieldset>' +
+    '<fieldset><legend>' + E.lineup + '</legend><canvas id="edPitch" width="560" height="370"></canvas><p class="help" id="eHelp">' + esc(E.lineupHelp) + '</p>' +
+    '<div class="row"><button id="eResetSpots">' + E.resetSpots + '</button></div></fieldset></div><div>' +
+    '<fieldset><legend>' + E.roster + ' (' + d.roster.length + ')</legend><div class="roster-list"><table id="eList"></table></div><div class="row" style="margin-top:6px"><button id="eAdd">' + E.add + '</button></div></fieldset>' +
+    '<fieldset><legend>' + E.player + '</legend><div id="ePlayer"></div></fieldset></div></div>' +
+    '<div class="ed-foot"><span class="hint">' + esc(E.hint) + '</span><button id="eExport">' + E.export + '</button><button id="eImport">' + E.import + '</button><button id="eRandom">' + E.random + '</button>' +
+    '<button id="eCancel">' + E.cancel + '</button><button id="eApply" class="big">' + E.apply + '</button></div></div>';
+  const on = (id, ev, f) => { $(id).addEventListener(ev, f); };
+  $('editor').querySelectorAll('[data-team]').forEach(b => { b.onclick = () => { ed.ti = +b.dataset.team; ed.slot = null; ed.sel = edTeam().roster[0].id; renderEditor(); }; });
+  on('eName', 'input', e => { d.name = { zh: e.target.value, en: e.target.value }; refreshHead(); });
+  on('eCity', 'input', e => { d.city = { zh: e.target.value, en: e.target.value }; refreshHead(); });
+  on('eMain', 'input', e => { d.main = e.target.value; refreshHead(); drawEdPitch(); dropKits(d); drawEdSprite(); });
+  on('eAlt', 'input', e => { d.alt = e.target.value; d.trim = d.alt.toLowerCase() === '#ffffff' ? '#202020' : '#ffffff'; drawEdPitch(); dropKits(d); drawEdSprite(); });
+  on('eForm', 'change', e => { d.form = e.target.value; d.spots = null; syncPos(d); ed.slot = null; renderEditor(); });
+  on('ePress', 'change', e => { d.press = e.target.value; });
+  on('eResetSpots', 'click', () => { d.spots = null; drawEdPitch(); });
+  on('eAdd', 'click', () => { if (d.roster.length >= 30) return; const p = newPlayer(d); d.roster.push(p); ed.sel = p.id; ed.slot = null; renderEditor(); });
+  on('eExport', 'click', exportTeams);
+  on('eImport', 'click', () => $('importFile').click());
+  on('eRandom', 'click', () => {
+    const other = ed.teams[1 - ed.ti], styles = SOCCER.TEAMS.filter(t => t.main !== other.main), style = styles[Math.floor(Math.random() * styles.length)];
+    const t = SOCCER.makeTeam(style, SOCCER.CITIES[Math.floor(Math.random() * SOCCER.CITIES.length)], fmtKey);
+    ed.teams[ed.ti] = draftOf(t); ed.slot = null; ed.sel = ed.teams[ed.ti].roster[0].id; renderEditor();
+  });
+  on('eCancel', 'click', () => { $('editor').close(); });
+  on('eApply', 'click', applyEditor);
+  const cv2 = $('edPitch');
+  cv2.addEventListener('pointerdown', edDown); cv2.addEventListener('pointermove', edMove); cv2.addEventListener('pointerup', edUp); cv2.addEventListener('pointercancel', edUp);
+  renderList(); renderPlayer(); drawEdPitch();
+}
+function dropKits(d) { d.roster.forEach(redrawLook); }
+function refreshHead() { const b = $('editor').querySelector('[data-team="' + ed.ti + '"]'), d = edTeam(); if (b) b.innerHTML = '<span style="color:' + d.main + '">■</span> ' + esc(tn(d) || ET().team(ed.ti + 1)); }
+function renderList() {
+  const E = ET(), d = edTeam();
+  $('eList').innerHTML = '<tr><th>' + E.pos + '</th><th>' + E.num + '</th><th>' + E.name + '</th><th>' + E.ovr + '</th></tr>' +
+    d.roster.map((p, i) => '<tr data-i="' + i + '" class="' + (p.id === ed.sel ? 'sel ' : '') + (i >= F.n ? 'bench' : '') + '"><td class="' + (i < F.n ? 'slot' : '') + '">' + (i < F.n ? POS_NAME[lang][p.pos] : E.bench + ' · ' + p.pos) + '</td><td>#' + p.num + '</td><td>' + esc(nm(p)) + (p.star ? ' <span class="star">★</span>' : '') + '</td><td>' + ovr(p) + '</td></tr>').join('');
+  $('eList').querySelectorAll('tr[data-i]').forEach(tr => { tr.onclick = () => {
+    const i = +tr.dataset.i, R2 = d.roster;
+    if (ed.slot != null && ed.slot !== i) {                      // put this player in the chosen position
+      const a = ed.slot; [R2[a], R2[i]] = [R2[i], R2[a]]; syncPos(d); ed.sel = R2[a].id; ed.slot = null;
+      $('eHelp').textContent = E.lineupHelp;
+    } else { ed.sel = R2[i].id; ed.slot = null; }
+    renderList(); renderPlayer(); drawEdPitch();
+  }; });
+}
+function renderPlayer() {
+  const E = ET(), d = edTeam(), p = edPlayer(), i = d.roster.indexOf(p), starter = i < F.n, L = look(p);
+  $('ePlayer').innerHTML = '<div class="pl-edit"><canvas id="edSprite" width="32" height="42"></canvas><div>' +
+    '<div class="row"><label>' + E.name + ' <input type="text" id="pName" maxlength="20" value="' + esc(nm(p)) + '"></label><label>' + E.num + ' <input type="number" id="pNum" min="0" max="99" value="' + p.num + '"></label></div>' +
+    '<div class="row"><label>' + E.pos + ' <select id="pPos"' + (starter ? ' disabled' : '') + '>' + SOCCER.POS.map(k => opt(k, POS_NAME[lang][k], p.pos)).join('') + '</select></label>' +
+    '<label>' + E.hgt + ' <input type="number" id="pHgt" min="90" max="220" value="' + p.hgt + '"> cm</label></div>' +
+    '<div class="row"><label title="' + esc(E.overallHelp) + '">' + E.overall + ' <input type="range" id="pOvr" min="20" max="99" value="' + ovr(p) + '"> <b id="pOvrV">' + ovr(p) + '</b></label></div>' +
+    '<div class="sliders">' + SOCCER.RATINGS.map(k => '<label>' + T('rt')[k] + '<input type="range" min="1" max="99" data-k="' + k + '" value="' + p.r[k] + '"><span>' + p.r[k] + '</span></label>').join('') + '</div>' +
+    '<div class="row" style="margin-top:8px"><label>' + E.skin + ' <select data-lk="skin">' + SKINS.map((c, j) => opt(j, String(j + 1), L.skin)).join('') + '</select></label>' +
+    '<label>' + E.hair + ' <select data-lk="hair">' + HAIRS.map((c, j) => opt(j, String(j + 1), L.hair)).join('') + '</select></label>' +
+    '<label>' + E.style + ' <select data-lk="style">' + STYLES.map(k => opt(k, E.styles[k], L.style)).join('') + '</select></label></div>' +
+    '<div class="row"><label>' + E.band + ' <select data-lk="band">' + BANDS.map(b => opt(b || '', b === null ? E.none : b === 'team' ? E.teamCol : b, L.band || '')).join('') + '</select></label>' +
+    '<label>' + E.beard + ' <input type="checkbox" data-lk="beard"' + (L.beard ? ' checked' : '') + '></label>' +
+    '<label>' + E.goggles + ' <input type="checkbox" data-lk="goggles"' + (L.goggles ? ' checked' : '') + '></label>' +
+    '<label>' + E.boots + ' <input type="color" data-lk="boots" value="' + L.boots + '"></label></div>' +
+    '<div class="row"><button id="pDel">' + E.del + '</button></div></div></div>';
+  $('pName').oninput = e => { p.name = { zh: e.target.value, en: e.target.value }; renderList(); drawEdPitch(); };
+  $('pNum').oninput = e => { p.num = clamp(Math.round(+e.target.value || 0), 0, 99); redrawLook(p); renderList(); drawEdPitch(); drawEdSprite(); };
+  $('pPos').onchange = e => { p.pos = e.target.value; redrawLook(p); renderList(); drawEdSprite(); };
+  $('pHgt').oninput = e => { p.hgt = clamp(Math.round(+e.target.value || 170), 90, 220); };
+  const syncSliders = () => { $('ePlayer').querySelectorAll('[data-k]').forEach(el => { el.value = p.r[el.dataset.k]; el.nextElementSibling.textContent = p.r[el.dataset.k]; }); $('pOvrV').textContent = ovr(p); renderList(); };
+  $('pOvr').oninput = e => { setOverall(p, +e.target.value); syncSliders(); };
+  $('ePlayer').querySelectorAll('[data-k]').forEach(el => { el.oninput = () => { p.r[el.dataset.k] = +el.value; el.nextElementSibling.textContent = el.value; $('pOvr').value = ovr(p); $('pOvrV').textContent = ovr(p); renderList(); }; });
+  $('ePlayer').querySelectorAll('[data-lk]').forEach(el => { el.oninput = el.onchange = () => {
+    const k = el.dataset.lk, L0 = look(p);
+    p.lk = Object.assign({ skin: L0.skin, hair: L0.hair, style: L0.style, band: L0.band, beard: L0.beard, goggles: L0.goggles, boots: L0.boots }, p.lk);
+    p.lk[k] = el.type === 'checkbox' ? el.checked : k === 'skin' || k === 'hair' ? +el.value : k === 'band' ? (el.value || null) : el.value;
+    redrawLook(p); drawEdSprite();
+  }; });
+  $('pDel').onclick = () => {
+    if (d.roster.length <= F.n) { alert(E.minPlayers(F.n)); return; }
+    d.roster.splice(d.roster.indexOf(p), 1); syncPos(d); ed.sel = d.roster[Math.min(i, d.roster.length - 1)].id; renderEditor();
+  };
+  drawEdSprite();
+}
+function drawEdSprite() {
+  const c = $('edSprite'); if (!c) return;
+  const x = c.getContext('2d'), p = edPlayer(), img = sprite(p, edTeam(), 0);
+  x.imageSmoothingEnabled = false; x.clearRect(0, 0, c.width, c.height);
+  x.fillStyle = 'rgba(0,0,0,0.3)'; x.beginPath(); x.ellipse(16, 39, 9, 2.5, 0, 0, Math.PI * 2); x.fill();
+  x.drawImage(img, Math.round(16 - img.width / 2), Math.round(40 - img.height));
+}
+function edGeom() { const c = $('edPitch'), m = 16; return { c, m, sx: (c.width - 2 * m) / F.L, sy: (c.height - 2 * m) / F.W }; }
+function edSpots(d) { return parseForm(d.form).map((s, i) => d.spots && d.spots[i] ? d.spots[i] : slotSpot(s)); }
+function edXY(G, sp) { return [G.m + sp[0] * F.L * G.sx, G.m + (F.W / 2 + clamp(sp[1], -1, 1) * F.W / 2 * 0.9) * G.sy]; }
+function drawEdPitch() {
+  const G = edGeom(), x = G.c.getContext('2d'), d = edTeam(), Wb = G.c.width, Hb = G.c.height;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#2f7a34'; x.fillRect(0, 0, Wb, Hb);
+  for (let i = 0; i < 10; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'; x.fillRect(G.m + i * (Wb - 2 * G.m) / 10, G.m, (Wb - 2 * G.m) / 10, Hb - 2 * G.m); }
+  drawPitchLines(G.m, G.sx, G.sy, Wb, Hb, x);
+  x.fillStyle = 'rgba(255,255,255,0.55)'; x.font = '12px sans-serif'; x.textAlign = 'right'; x.textBaseline = 'top'; x.fillText(lang === 'zh' ? '進攻方向 →' : 'attacking →', Wb - G.m - 4, G.m + 4);
+  edSpots(d).forEach((sp, i) => {
+    const p = d.roster[i]; if (!p) return;
+    const [X, Y] = edXY(G, sp), sel = ed.slot === i || (ed.slot == null && p.id === ed.sel);
+    x.fillStyle = i === 0 ? '#c6f02a' : d.main; x.strokeStyle = sel ? '#ffd23a' : '#111'; x.lineWidth = sel ? 4 : 2;
+    x.beginPath(); x.arc(X, Y, 13, 0, Math.PI * 2); x.fill(); x.stroke();
+    x.fillStyle = i === 0 ? '#202028' : d.alt; x.font = 'bold 12px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(p.num), X, Y + 0.5);
+    const label = nm(p).slice(0, 8);
+    x.font = 'bold 11px sans-serif'; x.textBaseline = 'top'; x.fillStyle = '#000'; x.fillText(label, X + 1, Y + 16); x.fillStyle = '#fff'; x.fillText(label, X, Y + 15);
+  });
+}
+function edPoint(e) { const G = edGeom(), r = G.c.getBoundingClientRect(); return { G, x: (e.clientX - r.left) * G.c.width / r.width, y: (e.clientY - r.top) * G.c.height / r.height }; }
+function edDown(e) {
+  const q = edPoint(e), d = edTeam(); let hit = -1, best = 18;
+  edSpots(d).forEach((sp, i) => { const [X, Y] = edXY(q.G, sp), dist = Math.hypot(X - q.x, Y - q.y); if (dist < best) { best = dist; hit = i; } });
+  if (hit < 0) { ed.slot = null; $('eHelp').textContent = ET().lineupHelp; drawEdPitch(); return; }
+  ed.slot = hit; ed.sel = d.roster[hit].id; edDrag = { i: hit };
+  if (e.target.setPointerCapture) e.target.setPointerCapture(e.pointerId);
+  $('eHelp').textContent = lang === 'zh' ? '已選「' + POS_NAME.zh[d.roster[hit].pos] + '」這個位置：點右邊名單裡的球員就會換上來' + (hit ? '，或拖曳圓點移動位置。' : '。')
+    : 'Position picked: click a player in the list to put him here' + (hit ? ', or drag the dot to move it.' : '.');
+  renderList(); renderPlayer(); drawEdPitch();
+}
+function edMove(e) {
+  if (!edDrag || edDrag.i === 0) return;
+  const q = edPoint(e), d = edTeam();
+  if (!d.spots) d.spots = edSpots(d).map(a => a.slice());
+  d.spots[edDrag.i] = [clamp((q.x - q.G.m) / q.G.sx / F.L, 0.01, 0.6), clamp(((q.y - q.G.m) / q.G.sy - F.W / 2) / (F.W / 2 * 0.9), -1, 1)];
+  drawEdPitch();
+}
+function edUp() { edDrag = null; }
+function newPlayer(d) {
+  const used = new Set(d.roster.map(p => p.num)); let num = 2; while (used.has(num) && num < 99) num++;
+  const n = d.roster.length + 1, p = { id: SOCCER.newId(), name: { zh: TX.zh.ed.newName + ' ' + n, en: TX.en.ed.newName + ' ' + n }, num, pos: 'MF', hgt: F.n < 11 ? 140 : 178, r: {}, s: newStats(), star: false, lk: null };
+  setOverall(p, 62);
+  return p;
+}
+function applyEditor() {
+  for (const d of ed.teams) if (d.roster.length < F.n) { alert(ET().minPlayers(F.n)); return; }
+  const nt = ed.teams.map(d => {
+    const t = { name: d.name, city: d.city, main: d.main, alt: d.alt, trim: d.trim, form: d.form, press: d.press, spots: d.spots, W: d.W, D: d.D, L: d.L, fmt: fmtKey, custom: true };
+    t.roster = d.roster.map(pd => ({ id: pd.id, name: pd.name, num: pd.num, pos: pd.pos, hgt: pd.hgt, r: pd.r, s: pd.s, star: pd.star, lk: pd.lk, g: newStats(), team: t }));
+    syncPos(t);
+    return t;
+  });
+  $('editor').close(); ed = null;
+  const wasTeach = teach;
+  if (teach) leaveTeach();
+  setPlaying(false); cur = null; teams = nt; newGame(false);
+  if (wasTeach) enterTeach();
+}
+function exportTeams() {
+  const pickLook = L => ({ skin: L.skin, hair: L.hair, style: L.style, band: L.band, beard: L.beard, goggles: L.goggles, boots: L.boots });
+  const data = { app: 'pixel-soccer', v: 1, fmt: fmtKey, teams: ed.teams.map(d => ({ name: d.name, city: d.city, main: d.main, alt: d.alt, trim: d.trim, form: d.form, press: d.press, spots: d.spots,
+    roster: d.roster.map(p => ({ name: p.name, num: p.num, pos: p.pos, hgt: p.hgt, r: p.r, star: p.star, lk: p.lk || pickLook(look(p)) })) })) };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  a.download = ('pixel-soccer-' + fmtKey + '-' + tn(ed.teams[0]) + '-' + tn(ed.teams[1])).replace(/[\\/:*?"<>|\s]+/g, '_') + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+// a team file from another coach is only data: every field is checked and clamped before use
+function readTeams(data, fk) {
+  const n = FORMATS[fk].n, str = (v, m) => String(v == null ? '' : v).slice(0, m), col = (v, def) => /^#[0-9a-f]{6}$/i.test(v) ? v : def;
+  const num = (v, a, b, def) => v !== '' && v !== null && v !== undefined && Number.isFinite(+v) ? clamp(Math.round(+v), a, b) : def;
+  if (!data || data.app !== 'pixel-soccer' || !Array.isArray(data.teams) || data.teams.length !== 2) return null;
+  return data.teams.map((t, ti) => {
+    if (!t || typeof t !== 'object') t = {};
+    const roster = (Array.isArray(t.roster) ? t.roster : []).slice(0, 30).filter(p => p && typeof p === 'object').map(p => {
+      const r = {}; SOCCER.RATINGS.forEach(k => { r[k] = num(p.r && p.r[k], 1, 99, 60); });
+      const l = p.lk && typeof p.lk === 'object' ? p.lk : null, nmv = p.name && typeof p.name === 'object' ? p.name : { zh: p.name, en: p.name };
+      return { id: SOCCER.newId(), name: { zh: str(nmv.zh || nmv.en, 20), en: str(nmv.en || nmv.zh, 20) }, num: num(p.num, 0, 99, 0), pos: SOCCER.POS.includes(p.pos) ? p.pos : 'MF', hgt: num(p.hgt, 90, 220, 170), r, s: newStats(), star: !!p.star,
+        lk: l ? { skin: num(l.skin, 0, SKINS.length - 1, 0), hair: num(l.hair, 0, HAIRS.length - 1, 0), style: STYLES.includes(l.style) ? l.style : 'short', band: l.band === 'team' ? 'team' : col(l.band, null), beard: !!l.beard, goggles: !!l.goggles, boots: col(l.boots, '#202020') } : null };
+    });
+    const formOk = typeof t.form === 'string' && /^\d(-\d){1,4}$/.test(t.form) && t.form.split('-').reduce((a, b) => a + +b, 0) === n - 1;
+    const spots = formOk && Array.isArray(t.spots) ? parseForm(t.form).map((s, i) => { const a = t.spots[i]; return Array.isArray(a) && Number.isFinite(+a[0]) && Number.isFinite(+a[1]) ? [clamp(+a[0], 0.01, 0.6), clamp(+a[1], -1, 1)] : slotSpot(s); }) : null;
+    const nmT = t.name && typeof t.name === 'object' ? t.name : { zh: t.name, en: t.name }, ct = t.city && typeof t.city === 'object' ? t.city : { zh: t.city, en: t.city };
+    const d = { name: { zh: str(nmT.zh || nmT.en || ('Team ' + (ti + 1)), 16), en: str(nmT.en || nmT.zh || ('Team ' + (ti + 1)), 16) }, city: { zh: str(ct.zh || ct.en, 16), en: str(ct.en || ct.zh, 16) },
+      main: col(t.main, ti ? '#e0402e' : '#2a5bd7'), alt: col(t.alt, '#ffffff'), trim: col(t.trim, '#ffffff'), form: formOk ? t.form : FORMATS[fk].forms[0], press: ['high', 'mid', 'low'].includes(t.press) ? t.press : 'mid', spots, W: 0, D: 0, L: 0, roster };
+    syncPos(d);
+    return d;
+  });
+}
+$('importFile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  f.text().then(txt => {
+    let data = null; try { data = JSON.parse(txt); } catch (x) { /* not JSON */ }
+    let fk = fmtKey;
+    if (data && FORMATS[data.fmt] && data.fmt !== fmtKey && confirm(ET().fmtWarn(data.fmt, fmtKey))) fk = data.fmt;
+    const drafts = readTeams(data, fk);
+    if (!drafts || drafts.some(d => !d.roster.length)) { alert(ET().badFile); return; }
+    if (fk !== fmtKey) { $('editor').close(); switchFormat(fk); }
+    openEditor(drafts);
+  });
+};
+function switchFormat(fk) {
+  if (teach) leaveTeach();
+  fmtKey = fk; $('fmt').value = fk;
+  try { localStorage.setItem('soccer.fmt', fmtKey); } catch (x) { /* ignore */ }
+  setPlaying(false); cur = null; teams = null; newGame(false);
+}
+
 // ---------------- controls ----------------
-$('play').onclick = () => { if (!game.over) setPlaying(!playing); };
+$('play').onclick = () => {
+  if (teach) { if (cur && pt >= cur.dur + 0.4) seek(0); setPlaying(!playing); return; }
+  if (!game.over) setPlaying(!playing);
+};
+$('mode').onclick = () => { if (teach) leaveTeach(); else enterTeach(); };
+$('edit').onclick = () => { setPlaying(false); openEditor(); };
+['tSide', 'tTac', 'tClean'].forEach(id => { $(id).onchange = () => newDemo(true); });
+$('tReplay').onclick = () => { seek(0); setPlaying(true); };
+$('tNew').onclick = () => newDemo(true);
+$('tPrev').onclick = () => stepTo(-1);
+$('tNext').onclick = () => stepTo(1);
+$('tScrub').oninput = e => { if (!cur) return; setPlaying(false); seek(+e.target.value / 1000 * (cur.dur + 0.4)); };
+$('view').onclick = () => { view = view === 'tv' ? 'high' : 'tv'; try { localStorage.setItem('soccer.view', view); } catch (e) { /* ignore */ } setCamera(); arenaImgs = null; renderAll(); };
+$('lines').onclick = () => { linesOn = !linesOn; try { localStorage.setItem('soccer.lines', linesOn ? 'on' : 'off'); } catch (e) { /* ignore */ } renderAll(); };
+$('full').onclick = () => { const el = $('courtwrap'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); };
 $('speed').onchange = e => { speed = +e.target.value; };
 $('sim').onclick = () => {
   if (game.over) return;
@@ -813,8 +1276,14 @@ $('sim').onclick = () => {
   cur = null; placeKickoff(); endGame();
 };
 $('next').onclick = () => newGame(false);
-$('newTeams').onclick = () => { if (!game.log.length || game.over || confirm(lang === 'zh' ? '重新組隊會結束這場比賽，確定嗎？' : 'Make new teams and end this match?')) { setPlaying(false); cur = null; newGame(true); } };
-$('fmt').onchange = e => { fmtKey = e.target.value; try { localStorage.setItem('soccer.fmt', fmtKey); } catch (x) { /* ignore */ } setPlaying(false); cur = null; teams = null; newGame(false); };
+$('newTeams').onclick = () => {
+  const custom = teams && teams.some(t => t.custom), mg = teach ? stash.game : game, live = mg.log.length && !mg.over;
+  if (custom ? !confirm(ET().confirmNew) : live && !confirm(lang === 'zh' ? '重新組隊會結束這場比賽，確定嗎？' : 'Make new teams and end this match?')) return;
+  const wasTeach = teach; if (teach) leaveTeach();
+  setPlaying(false); cur = null; newGame(true);
+  if (wasTeach) enterTeach();
+};
+$('fmt').onchange = e => switchFormat(e.target.value);
 $('fx').onclick = () => { fxOn = !fxOn; try { localStorage.setItem('soccer.fx', fxOn ? 'on' : 'off'); } catch (e) { /* ignore */ } $('fx').textContent = T('fx')(fxOn && canFilter); };
 $('lang').onclick = () => { lang = lang === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('soccer.lang', lang); } catch (e) { /* ignore */ } renderAll(); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
@@ -823,7 +1292,11 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   renderSide();
 });
 setInterval(() => { if (playing) renderSide(); }, 1000);
-document.addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); $('play').click(); } });
+document.addEventListener('keydown', e => {
+  if ($('editor').open) return;
+  if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); $('play').click(); }
+  if (teach && e.target === document.body && (e.code === 'ArrowRight' || e.code === 'ArrowLeft')) { e.preventDefault(); stepTo(e.code === 'ArrowRight' ? 1 : -1); }
+});
 
 const qs = new URLSearchParams(location.search);
 if (qs.has('fmt') && FORMATS[qs.get('fmt')]) fmtKey = qs.get('fmt');
@@ -832,7 +1305,8 @@ if (qs.has('lang')) lang = qs.get('lang') === 'en' ? 'en' : 'zh';
 newGame(false);
 if (qs.has('speed')) { speed = +qs.get('speed'); $('speed').value = qs.get('speed'); }
 if (qs.has('auto')) setPlaying(true);
+if (qs.has('teach')) { enterTeach(); if (TACTICS[qs.get('teach')]) { $('tTac').value = qs.get('teach'); newDemo(true); } }
 if (qs.has('warp')) { const n = +qs.get('warp') * 60; setPlaying(true); for (let i = 0; i < n; i++) { tick(1 / 60); if (cur) computePositions(speed / 60); } }
 requestAnimationFrame(frame);
-window.SOCCER_UI = { get game() { return game; }, get cur() { return cur; }, get pt() { return pt; }, tick, computePositions };
+window.SOCCER_UI = { get game() { return game; }, get cur() { return cur; }, get pt() { return pt; }, get teams() { return teams; }, tick, computePositions, seek, stepTo, openEditor, enterTeach, leaveTeach, readTeams, stepsOf };
 })();
