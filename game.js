@@ -138,7 +138,7 @@ let pos = {}, ball = { x: 52, y: 34, z: 0, holder: null }, popups = [], F = FORM
 // ---------------- the pitch: an HD-2D diorama, the camera high above the near touchline ----------------
 const cv = $('court'), g = cv.getContext('2d');
 const S = 4, W = 320, H = 200;
-let CAM = null, CC = 0, CS = 0, U = 1, PZ = 0.72;        // U: meters per "hoops foot" (the framing is the same for every pitch size)
+let CAM = null, CC = 0, CS = 0, U = 1, PZ = 0.72, TZ = 0.72;        // U: meters per "hoops foot" (the framing is the same for every pitch size)
 // two cameras: the TV view from the stand, and a high tactics view; both are zoomed so the pitch fills the picture
 const VIEWS = { tv: { th: 47, h: 80, back: 34, top: 50 }, high: { th: 66, h: 95, back: 20, top: 16 } };
 let view = 'tv';
@@ -153,7 +153,8 @@ function setCamera() {
   CAM.foc = Math.min(152 / -near.x, (bottom - V.top) / (near.y - far.y));
   CAM.cy = bottom - CAM.foc * near.y;
   const mid = rel(F.L / 2 + 1, F.W / 2);
-  PZ = 0.36 * (CAM.foc * mid.x * U) / 2.62;                // players grow with the zoom (2.62 px per unit was the old framing), kept small so the runs read
+  PZ = 0.18 * (CAM.foc * mid.x * U) / 2.62;                // players grow with the zoom (2.62 px per unit was the old framing), kept small so the runs read
+  TZ = 0.36 * (CAM.foc * mid.x * U) / 2.62;                // labels and rings keep a readable size
 }
 function P(x, y, z) {                     // pitch meters (x along, y 0 far touchline – W near, z up) → logical px; s = px per meter
   const rF = F.W - y + CAM.back, rZ = (z || 0) - CAM.h, d = rF * CC - rZ * CS, up = rF * CS + rZ * CC;
@@ -433,31 +434,31 @@ function sprite(p, team, frame) {
 const overlays = [];
 function drawPlayer(p, team, at, hasBall) {
   const step = at.moving ? Math.floor(performance.now() / 110) % 2 + 1 : 0;
-  const img = sprite(p, team, step), w = img.width * PZ, h = img.height * PZ, k = PZ * 2;
+  const img = sprite(p, team, step), w = img.width * PZ, h = img.height * PZ, k = PZ * 2, kt = TZ * 2;
   const f = P(at.x, at.y, 0), fx = Math.round(f.x * S) / S, fy = Math.round(f.y * S) / S;
   const focus = linesOn && cur && teach, key = focus && keyIds(cur).has(p.id), atk = focus && jobSide(p) === cur.off, mine = focusId === p.id;
   g.fillStyle = p.star ? 'rgba(255,210,60,0.55)' : 'rgba(0,0,0,0.32)';
   g.beginPath(); g.ellipse(fx, fy + 0.3, (p.star ? 5.5 : 4.5) * k, 1.8 * k, 0, 0, Math.PI * 2); g.fill();
   if (key) {                                   // the players in the move stand in a ring; the rest step back
-    g.strokeStyle = '#000'; g.lineWidth = 1.3; g.beginPath(); g.ellipse(fx, fy + 0.3, 7 * k, 2.8 * k, 0, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#000'; g.lineWidth = 1.3; g.beginPath(); g.ellipse(fx, fy + 0.3, 4.5 * kt, 1.8 * kt, 0, 0, Math.PI * 2); g.stroke();
     g.strokeStyle = '#ffd23a'; g.lineWidth = 0.7; g.stroke();
   }
   if (mine) {                                  // the player the coach picked: a pulsing white ring
     const pr = 1 + 0.15 * Math.sin(performance.now() / 160);
-    g.strokeStyle = '#000'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(fx, fy + 0.3, 9 * k * pr, 3.6 * k * pr, 0, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = '#000'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(fx, fy + 0.3, 6 * kt * pr, 2.4 * kt * pr, 0, 0, Math.PI * 2); g.stroke();
     g.strokeStyle = '#ffffff'; g.lineWidth = 0.8; g.stroke();
   }
   if (focus && (atk || showDef || mine)) {     // every attacker wears his job above his head (defenders too, if asked)
     const r = jobFor(p);
     if (r) overlays.push(() => {
-      const col = KCOL[JOB[r.j.key].k], fs = (mine ? 3.8 : 3) * k;
+      const col = KCOL[JOB[r.j.key].k], fs = (mine ? 3.8 : 3) * kt;
       g.font = `bold ${fs}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
       const label = '#' + p.num + (hasBall || mine ? ' ' + (lang === 'en' ? p.name.en.split(' ').pop() : p.name.zh) : '') + ' ' + jobText(r.j);
-      const tw = g.measureText(label).width + 2 * k, y = fy - h - fs * 0.55 - (hasBall ? 3 * k : 0);
+      const tw = g.measureText(label).width + 2 * kt, y = fy - h - fs * 0.55 - (hasBall ? 3 * kt : 0);
       g.globalAlpha = r.next ? 0.6 : 1;
       g.fillStyle = atk ? 'rgba(10,10,20,0.8)' : 'rgba(60,10,16,0.8)'; g.fillRect(fx - tw / 2, y - fs * 0.6, tw, fs * 1.2);
-      g.fillStyle = col; g.fillRect(fx - tw / 2, y - fs * 0.6, 0.8 * k, fs * 1.2);
-      g.fillStyle = mine ? '#ffffff' : col; g.fillText(label, fx + 0.4 * k, y + 0.2);
+      g.fillStyle = col; g.fillRect(fx - tw / 2, y - fs * 0.6, 0.8 * kt, fs * 1.2);
+      g.fillStyle = mine ? '#ffffff' : col; g.fillText(label, fx + 0.4 * kt, y + 0.2);
       g.globalAlpha = 1;
     });
   }
@@ -466,14 +467,14 @@ function drawPlayer(p, team, at, hasBall) {
   else g.drawImage(img, fx - w / 2, fy - h + 1, w, h);
   g.globalAlpha = 1;
   const head = fy - h + 1;
-  if (p.star) { g.fillStyle = '#ffd23a'; g.fillRect(fx - 0.5 * k, head - 3 * k, k, k); g.fillRect(fx - 1.5 * k, head - 2 * k, 3 * k, k); g.fillRect(fx - 0.5 * k, head - k, k, k); }
+  if (p.star) { const q = kt * 0.5; g.fillStyle = '#ffd23a'; g.fillRect(fx - 0.5 * q, head - 3 * q, q, q); g.fillRect(fx - 1.5 * q, head - 2 * q, 3 * q, q); g.fillRect(fx - 0.5 * q, head - q, q, q); }
   if (hasBall && !(linesOn && cur && teach && (atk || showDef))) overlays.push(() => {
-    g.fillStyle = '#ffe14a'; g.beginPath(); g.moveTo(fx - 2 * k, head - 6 * k); g.lineTo(fx + 2 * k, head - 6 * k); g.lineTo(fx, head - 3.5 * k); g.fill();
+    g.fillStyle = '#ffe14a'; g.beginPath(); g.moveTo(fx - 2 * kt, head - 6 * kt); g.lineTo(fx + 2 * kt, head - 6 * kt); g.lineTo(fx, head - 3.5 * kt); g.fill();
     const label = lang === 'en' ? p.name.en.split(' ').pop() : p.name.zh;
-    g.font = `bold ${4 * k}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom';
-    const tw = g.measureText(label).width + 3 * k;
-    g.fillStyle = 'rgba(10,10,20,0.75)'; g.fillRect(fx - tw / 2, head - 11 * k, tw, 5 * k);
-    g.fillStyle = p.star ? '#ffd23a' : '#ffffff'; g.fillText(label, fx, head - 6.4 * k);
+    g.font = `bold ${4 * kt}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom';
+    const tw = g.measureText(label).width + 3 * kt;
+    g.fillStyle = 'rgba(10,10,20,0.75)'; g.fillRect(fx - tw / 2, head - 11 * kt, tw, 5 * kt);
+    g.fillStyle = p.star ? '#ffd23a' : '#ffffff'; g.fillText(label, fx, head - 6.4 * kt);
   });
 }
 function drawBenches() {
@@ -1574,8 +1575,8 @@ cv.addEventListener('click', e => {             // click a player on the pitch t
   let best = null, bd = 1e9;
   [0, 1].forEach(sd => game.ts[sd].on.forEach(p => {
     const a = pos[p.id]; if (!a) return;
-    const f = P(a.x, a.y, 0), hh = 30 * PZ, dx = Math.abs(x - f.x), dy = f.y - y;
-    if (dx < 7 * PZ + 2 && dy > -2 && dy < hh + 2) { const d = dx + Math.abs(dy - hh / 2) * 0.5; if (d < bd) { bd = d; best = p; } }
+    const f = P(a.x, a.y, 0), hh = 30 * PZ + 3, dx = Math.abs(x - f.x), dy = f.y - y;
+    if (dx < 7 * PZ + 3 && dy > -2 && dy < hh + 2) { const d = dx + Math.abs(dy - hh / 2) * 0.5; if (d < bd) { bd = d; best = p; } }
   }));
   if (best) setFocus(best.id); else if (focusId != null) setFocus(focusId);
 });
